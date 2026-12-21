@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1116"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tradr">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Tradr Journal</title>
+<style>
+@font-face{font-family:Vz;src:url(fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root,[data-theme=dark]{--bg:#0e1116;--s:#171b23;--s2:#212733;--t:#eceef2;--m:#8d95a5;--g:#4cc3a1;--r:#ee6b6e;--a:#e6b655;--on:#0e1116;--sh:0 8px 24px #0006;color-scheme:dark}
+[data-theme=light]{--bg:#f2f4f8;--s:#fff;--s2:#e8ecf2;--t:#161a22;--m:#68718a;--g:#12906f;--r:#d6454a;--a:#b07d17;--on:#fff;--sh:0 8px 24px #1a2a4a1a;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.7 Vz,system-ui,Tahoma,sans-serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom));transition:background .3s}
+main{padding:16px;max-width:560px;margin:auto;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:24px;font-weight:800;margin:8px 0 14px}h2{font-size:14px;color:var(--m);font-weight:600;margin:24px 0 8px}
+.g{color:var(--g)}.r{color:var(--r)}.m{color:var(--m)}.n{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.box{background:var(--s);border-radius:18px;padding:16px;margin-bottom:10px;box-shadow:var(--sh)}
+.big{font-size:38px;font-weight:800;line-height:1.25}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.grid>div{background:var(--s);border-radius:14px;padding:10px 14px}
+.grid small{display:block;color:var(--m);font-size:12px}.grid b{font-size:18px}
+.tr{display:flex;gap:12px;align-items:center;background:var(--s);border-radius:16px;padding:11px 14px;margin-bottom:8px}
+.tr img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--s2)}.tr .f{flex:1;min-width:0}
+.tag{display:inline-block;font-size:11px;line-height:1.7;padding:0 9px;border-radius:99px;background:var(--s2);color:var(--m);margin-inline-end:4px}
+.L{color:var(--g)}.S{color:var(--r)}
+.seg{display:flex;background:var(--s);border-radius:12px;padding:3px;margin-bottom:10px;gap:2px;overflow:auto}
+.seg button{flex:1;border:0;background:none;color:var(--m);padding:7px 10px;border-radius:9px;font:inherit;font-size:13px;white-space:nowrap;transition:.2s}
+.seg .on{background:var(--a);color:var(--on);font-weight:700}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--s);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px #0003}
+nav button{flex:1;border:0;background:none;color:var(--m);padding:10px 0 8px;font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px}nav .on{color:var(--a)}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fab{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom));inset-inline-start:18px;width:58px;height:58px;border-radius:20px;border:0;background:var(--a);color:var(--on);font-size:32px;box-shadow:var(--sh);transition:transform .15s}.fab:active{transform:scale(.9)}
+.nv{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.nv button{background:var(--s);border:0;color:var(--t);border-radius:10px;padding:4px 16px;font-size:18px}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.bar>span:first-child{width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar i{display:block;height:8px;border-radius:4px;animation:gw .6s ease}@keyframes gw{from{width:0!important}}.bar .tk{flex:1;display:flex;direction:ltr}
+.pr{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}.pr>span:first-child{width:88px}.pb{flex:1;height:8px;border-radius:4px;background:var(--s2);overflow:hidden;direction:ltr}.pb i{display:block;height:100%;border-radius:4px;animation:gw .6s ease}
+.ins{border-inline-start:3px solid var(--a);padding:8px 12px;background:var(--s);border-radius:10px;margin-bottom:8px;font-size:14px}
+.sh{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;z-index:9}.sh.on{display:flex}
+.sh>div{background:var(--s);width:100%;max-height:93vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom));animation:up .3s ease}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+label{display:block;font-size:12px;color:var(--m);margin:12px 0 5px}
+label.ck{display:flex;gap:10px;align-items:center;color:var(--t);font-size:14px;margin:8px 0}.ck input{width:20px;height:20px;flex:none;accent-color:var(--a)}
+input,select,textarea{width:100%;background:var(--s2);border:1.5px solid transparent;color:var(--t);border-radius:12px;padding:10px 12px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a)}
+summary{cursor:pointer;margin-top:6px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.ch{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}.ch button{flex:1;padding:7px 4px;border-radius:10px;border:1.5px solid var(--s2);background:none;color:var(--m);font:inherit;font-size:13px;min-width:44px;transition:.15s}
+.ch .on{border-color:var(--a);color:var(--a);background:#e6b65514;font-weight:700}
+.ch .L.on{border-color:var(--g);color:var(--g);background:#4cc3a114}.ch .S.on{border-color:var(--r);color:var(--r);background:#ee6b6e14}
+.btn{border:0;border-radius:14px;padding:13px;font:inherit;background:var(--a);color:var(--on);font-weight:700;width:100%;margin-top:12px}
+.btn.o{background:var(--s2);color:var(--t)}.btn.d{background:none;color:var(--r)}.btn.s{width:auto;padding:6px 14px;margin:0;font-size:13px}
+.li{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--s2)}.li:last-child{border:0}
+.x{background:none;border:0;color:var(--r);font-size:20px;padding:0 8px}
+.em{text-align:center;color:var(--m);padding:34px 0}.fb{display:flex;gap:8px;margin-bottom:10px}.fb select{flex:1;padding:8px 10px;font-size:13px}
+.row select{padding:8px;font-size:12px}
+#iv{position:fixed;inset:0;background:#000e;z-index:20;display:none;align-items:center;justify-content:center;touch-action:pinch-zoom}#iv.on{display:flex}#iv img{max-width:100%;max-height:100%;object-fit:contain}
+#sp{position:fixed;inset:0;background:#0e1116;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s}
+#sp.out{opacity:0;pointer-events:none}#sp b{color:#eceef2;font-size:26px;font-weight:800;opacity:0;animation:in .6s .9s forwards}#sp small{color:#8d95a5;opacity:0;animation:in .6s 1.2s forwards}
+.cd{transform-origin:50% 100%;transform-box:fill-box;animation:cg .7s cubic-bezier(.2,1.3,.4,1) both}.cd:nth-child(2){animation-delay:.2s}.cd:nth-child(3){animation-delay:.4s}
+@keyframes cg{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
+.bdg{position:absolute;bottom:-4px;inset-inline-end:-4px;background:var(--a);color:var(--on);font-size:10px;font-weight:700;border-radius:99px;padding:0 6px}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.ig>div{position:relative}.ig img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--s2)}
+.x2{position:absolute;top:4px;inset-inline-start:4px;border:0;border-radius:50%;width:24px;height:24px;background:#000a;color:#fff;line-height:1}
+.vb,.vx{position:absolute;border:0;background:#0008;color:#fff;border-radius:50%;width:44px;height:44px;font-size:24px;z-index:2}.vb{top:50%;margin-top:-22px}.vx{top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px}
+#vc{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));color:#fff;font-size:13px;direction:ltr}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cl{aspect-ratio:1;border-radius:10px;background:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;line-height:1.25;border:1.5px solid transparent}
+.cl i{font-style:normal;color:var(--m);font-size:12px}.cl.sl{border-color:var(--a)}.cl.td i{color:var(--a);font-weight:800}
+.hs{display:flex;gap:6px;align-items:flex-end;direction:ltr;height:130px}.hs>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px}.hs i{width:100%;border-radius:4px 4px 0 0;min-height:2px}.hs b{color:var(--m);font-weight:500}.hs span{color:var(--m);margin-top:4px;font-size:10px}
+#lk{position:fixed;inset:0;background:var(--bg);z-index:98;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.dots{display:flex;gap:14px;margin:12px 0 22px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--a)}.dots i.f{background:var(--a)}
+.kpd{display:grid;grid-template-columns:repeat(3,72px);gap:14px;direction:ltr}.kpd button{height:72px;border-radius:50%;border:0;background:var(--s);color:var(--t);font:inherit;font-size:24px}.kpd button:active{background:var(--s2)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:1ms!important}}
+</style></head><body>
+<div id="sp"><svg id="lg" width="120" height="120" viewBox="0 0 100 100"></svg><b>Tradr Journal</b><small>ژورنال معاملاتی حرفه‌ای</small></div>
+<main id="v"></main>
+<button class="fab" id="fab" onclick="openF()" aria-label="معامله جدید">+</button>
+<nav id="nav"></nav>
+<div class="sh" id="sh" onclick="if(event.target==this)closeS()"><div id="shc"></div></div>
+<div id="iv" onclick="if(event.target==this)this.classList.remove('on')"><button class="vx" onclick="$('#iv').classList.remove('on')">×</button><button class="vb" style="inset-inline-start:10px" onclick="vn(-1)">›</button><img id="ivi"><button class="vb" style="inset-inline-end:10px" onclick="vn(1)">‹</button><span id="vc"></span></div>
+<div id="lk"></div>
+<input type="file" id="fi" accept=".json" hidden>
+<script>
+const $=s=>document.querySelector(s),sum=a=>a.reduce((s,t)=>s+t.p,0),avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0,esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rd=n=>Math.round(n*100)/100,fmt=n=>(n>0?'+':'')+rd(n).toLocaleString('en'),cls=n=>n>0?'g':n<0?'r':'',N=t=>`<span class="n">${t}</span>`,P=n=>fmt(n)+'%',usd=n=>(n<0?'−':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en');
+const iso=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fa=d=>new Date(d+'T12:00').toLocaleDateString('fa-IR',{weekday:'short',day:'numeric',month:'long'});
+const NONE='بدون اشتباه',MIS=[NONE,'ورود زود','ورود دیر','بدون استاپ','جابه‌جایی استاپ','حجم زیاد','FOMO','انتقام','خروج زودهنگام','خلاف پلن'];
+const SYM=['EURUSD','GBPUSD','USDJPY','AUDUSD','USDCAD','USDCHF','NZDUSD','EURJPY','GBPJPY','XAUUSD','XAGUSD','US30','NAS100','SPX500','GER40','BTCUSD','ETHUSD','USOIL'];
+const WD=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'],OUT={TP:'تیپی',SL:'استاپ',BE:'سربه‌سر',MN:'دستی'},EMO=['آرام','مطمئن','استرس','طمع','ترس','خستگی'];
+const IC={today:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/>',journal:'<path d="M4 4h12a3 3 0 013 3v13H7a3 3 0 01-3-3zM4 17a3 3 0 013-3h12"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+const LOGO='<rect width="100" height="100" rx="24" fill="#171b23"/><g><rect class="cd" x="18" y="46" width="18" height="30" rx="4" fill="#ee6b6e"/><rect class="cd" x="41" y="30" width="18" height="46" rx="4" fill="#4cc3a1"/><rect class="cd" x="64" y="14" width="18" height="62" rx="4" fill="#e6b655"/></g>';
+let T=[],C={accs:[{id:1,name:'حساب اصلی',size:10000}],setups:['Break & Retest','Order Block','Liquidity Sweep','Trend Pullback'],rules:{},syms:[],theme:'auto',pin:'',bio:false,sec:false,goal:0,rev:{},cash:[],lastBk:0},tab='today',F={acc:'all',per:'month',off:0,from:'',to:'',sym:'',setup:'',mis:'',q:''},ed=null,fs={},ims=[],seed=0,jv='list',co=0,sel=iso(new Date()),vw={a:[],i:0},hid=0;
+const SL=new Map(),hasP=()=>!!(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Privacy);
+/* ---------- storage ---------- */
+let dbp;const DB=()=>dbp||(dbp=new Promise(r=>{const q=indexedDB.open('tj',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result)}));
+const rq=r=>new Promise(o=>{r.onsuccess=()=>o(r.result);r.onerror=()=>o(undefined)});
+const get=async k=>rq((await DB()).transaction('kv').objectStore('kv').get(k));
+const put=async(k,v)=>{const d=await DB();return new Promise(o=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>o();t.onerror=()=>o()})};
+const del=async k=>{const d=await DB();d.transaction('kv','readwrite').objectStore('kv').delete(k)};
+const keys=async()=>rq((await DB()).transaction('kv').objectStore('kv').getAllKeys());
+const save=()=>put('t',T),saveC=()=>put('c',C);
+const mkImg=(src,max,q)=>new Promise(ok=>{const m=new Image();m.onload=()=>{const k=Math.min(1,max/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',q))};m.onerror=()=>ok(null);m.src=src});
+const rf=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
+async function addImg(src){const f=await mkImg(src,1200,.7);if(!f)return null;const h=await mkImg(src,220,.6),id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await put('i:'+id,f);await put('h:'+id,h);return id}
+function hyd(root){root.querySelectorAll('img[data-h]').forEach(async e=>{const v=await get('h:'+e.dataset.h);if(v)e.src=v})}
+const norm=t=>{if(t.img&&!t.imgs){t.imgs=[t.img];delete t.img}if(!t.imgs)t.imgs=[];if(t.mis=='\u062c\u0627\u0628\u062c\u0627\u06cc\u06cc \u0627\u0633\u062a\u0627\u067e')t.mis='\u062c\u0627\u0628\u0647\u200c\u062c\u0627\u06cc\u06cc \u0627\u0633\u062a\u0627\u067e';if(t.p==null){t.p=t.pnl||0;t.acc=C.accs[0].id;t.out=t.p>0?'TP':'SL';t.u=0}};
+async function mig(){let n=0;for(const t of T){let ch=0;const o=[];for(const x of t.imgs){if(String(x).startsWith('data:')){const id=await addImg(x);ch=1;if(id)o.push(id)}else o.push(x)}if(ch){t.imgs=o;n++}}if(n)await save()}
+async function orph(){const ref=new Set(T.flatMap(t=>t.imgs));for(const k of(await keys())||[])if(/^[ih]:/.test(k)&&!ref.has(k.slice(2)))del(k)}
+function theme(){const t=C.theme=='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):C.theme;document.documentElement.dataset.theme=t}
+const accN=id=>(C.accs.find(a=>a.id==id)||{name:'حذف‌شده'}).name;
+const bal=a=>a.size+(C.cash||[]).filter(c=>c.acc==a.id).reduce((s,c)=>s+c.amt,0)+T.filter(t=>t.acc==a.id).reduce((s,t)=>s+(t.u||0),0);
+/* ---------- filters & stats ---------- */
+function range(o=F.off){const b=new Date();b.setHours(12);
+ if(F.per=='day'){b.setDate(b.getDate()+o);return[iso(b),iso(b)]}
+ if(F.per=='week'){const s=new Date(b);s.setDate(b.getDate()-((b.getDay()+1)%7)+o*7);const e=new Date(s);e.setDate(s.getDate()+6);return[iso(s),iso(e)]}
+ if(F.per=='month'){const s=new Date(b.getFullYear(),b.getMonth()+o,1,12),e=new Date(s.getFullYear(),s.getMonth()+1,0,12);return[iso(s),iso(e)]}
+ if(F.per=='q')return[iso(Date.now()-90*864e5),'9999'];
+ if(F.per=='cus')return[F.from||'0000',F.to||'9999'];return['0000','9999']}
+function flt(o){const[f,e]=range(o),q=F.q.trim().toLowerCase();return T.filter(t=>t.date>=f&&t.date<=e&&(F.acc=='all'||t.acc==F.acc)&&(!F.sym||t.sym==F.sym)&&(!F.setup||t.setup==F.setup)&&(!F.mis||t.mis==F.mis)&&(!q||(t.sym+' '+(t.setup||'')+' '+(t.note||'')+' '+(t.mis||'')).toLowerCase().includes(q)))}
+function st(a){a=[...a].sort((x,y)=>x.date.localeCompare(y.date)||x.id-y.id);const w=a.filter(t=>t.p>0),l=a.filter(t=>t.p<0),gw=sum(w),gl=-sum(l);let c=0,pk=0,dd=0,ls=0,ml=0;const eq=[];
+ a.forEach(t=>{SL.set(t,ls);c+=t.p;eq.push(c);pk=Math.max(pk,c);dd=Math.max(dd,pk-c);ls=t.p<0?ls+1:0;ml=Math.max(ml,ls)});
+ const rs=a.filter(t=>t.r!=null);
+ return{n:a.length,net:c,usd:a.reduce((s,t)=>s+(t.u||0),0),wr:a.length?w.length/a.length*100:0,pf:gl?gw/gl:gw?Infinity:0,aw:w.length?gw/w.length:0,al:l.length?gl/l.length:0,ex:a.length?c/a.length:0,dd,eq,ml,sr:rs.reduce((s,t)=>s+t.r,0),avgR:avg(rs.map(t=>t.r)),a}}
+const grp=(a,f,so)=>{const m={};a.forEach(t=>{const k=f(t);if(k)(m[k]=m[k]||[]).push(t)});return Object.entries(m).map(([k,v])=>({k,n:v.length,net:sum(v),wr:v.filter(t=>t.p>0).length/v.length*100})).sort(so||((x,y)=>y.net-x.net))};
+const pf=x=>x===Infinity?'∞':x.toFixed(2);
+/* ---------- widgets ---------- */
+function summ(s){return`<div class="box"><div class="big ${cls(s.net)}"><span data-n="${rd(s.net)}" data-s="%">${P(s.net)}</span></div><div class="m">${N(usd(s.usd))} · ${N(s.n)} معامله</div></div><div class="grid"><div><small>وین‌ریت</small><b>${N(s.wr.toFixed(0)+'%')}</b></div><div><small>پروفیت‌فاکتور</small><b>${N(pf(s.pf))}</b></div><div><small>مجموع R</small><b class="${cls(s.sr)}">${N(fmt(s.sr)+'R')}</b></div><div><small>میانگین R</small><b>${N(s.avgR?fmt(s.avgR)+'R':'—')}</b></div></div>`}
+function card(t){return`<div class="tr" onclick="openF(${t.id})">${t.imgs&&t.imgs.length?`<div style="position:relative"><img data-h="${t.imgs[0]}" onclick="event.stopPropagation();zoom(${t.id},0)">${t.imgs.length>1?`<span class="bdg">+${t.imgs.length-1}</span>`:''}</div>`:''}<div class="f"><b>${esc(t.sym)}</b> <span class="${t.side}">${t.side=='L'?'خرید':'فروش'}</span> <span class="m" style="font-size:12px">${OUT[t.out]||''}</span><div>${t.setup?`<span class="tag">${esc(t.setup)}</span>`:''}${t.mis&&t.mis!=NONE?`<span class="tag" style="color:var(--r)">${esc(t.mis)}</span>`:''}<span class="tag">${esc(accN(t.acc))}</span></div></div><div style="text-align:end"><b class="${cls(t.p)}">${N(P(t.p))}</b><div class="m" style="font-size:12px">${t.r!=null?N(fmt(t.r)+'R'):''}${t.rr?' · '+N('RR 1:'+t.rr):''}</div></div></div>`}
+function list(a){if(!a.length)return'<div class="em">معامله‌ای در این بازه نیست.<br>با دکمه + یکی ثبت کن.</div>';
+ return[...new Set(a.map(t=>t.date))].sort().reverse().map(d=>{const x=a.filter(t=>t.date==d);return`<h2>${fa(d)} · <span class="${cls(sum(x))}">${N(P(sum(x)))}</span>${C.rev['d:'+d]?' · ✎':''}</h2>`+x.sort((p,q)=>q.id-p.id).map(card).join('')}).join('')}
+function chart(eq){if(eq.length<2)return'';const w=320,h=120,mx=Math.max(0,...eq),mn=Math.min(0,...eq),y=v=>h-8-(v-mn)/((mx-mn)||1)*(h-16),p=eq.map((v,i)=>(i/(eq.length-1)*w).toFixed(1)+','+y(v).toFixed(1)).join(' '),c=eq[eq.length-1]>=0?'#4cc3a1':'#ee6b6e';
+ return`<svg viewBox="0 0 ${w} ${h}" style="width:100%;direction:ltr;margin-top:8px"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".3"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="${w}" y1="${y(0)}" y2="${y(0)}" stroke="#8d95a544" stroke-dasharray="3"/><polygon points="0,${h} ${p} ${w},${h}" fill="url(#gr)"/><polyline points="${p}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/></svg>`}
+function bars(rows,av){if(!rows.length)return'<div class="m">—</div>';const v=r=>av?r.net/r.n:r.net,m=Math.max(.0001,...rows.map(r=>Math.abs(v(r))));return rows.map(r=>`<div class="bar"><span>${esc(r.k)}</span><span class="tk"><i style="width:${Math.abs(v(r))/m*100}%;background:${v(r)>=0?'var(--g)':'var(--r)'}"></i></span><span class="${cls(v(r))}">${N(P(v(r)))}</span><span class="m">${N(r.n)}</span></div>`).join('')}
+function hist(a){const B=[['≤-2',x=>x<=-2],['-2…-1',x=>x>-2&&x<=-1],['-1…0',x=>x>-1&&x<0],['0…1',x=>x>=0&&x<1],['1…2',x=>x>=1&&x<2],['2…3',x=>x>=2&&x<3],['≥3',x=>x>=3]],rs=a.filter(t=>t.r!=null).map(t=>t.r);if(rs.length<3)return'<div class="m">حداقل ۳ معامله با ریسک ثبت‌شده لازم است.</div>';
+ const c=B.map(([l,f])=>[l,rs.filter(f).length]),m=Math.max(...c.map(x=>x[1]));return`<div class="hs">${c.map(([l,n],i)=>`<div><b class="n">${n}</b><i style="height:${n/m*80}px;background:${i<3?'var(--r)':'var(--g)'}"></i><span class="n">${l}</span></div>`).join('')}</div>`}
+function monte(a,L){const ps=a.map(t=>t.p),K=2000,n=100,fin=[];let hit=0;for(let i=0;i<K;i++){let c=0,pk=0,dd=0;for(let j=0;j<n;j++){c+=ps[Math.random()*ps.length|0];pk=Math.max(pk,c);dd=Math.max(dd,pk-c)}if(dd>=L)hit++;fin.push(c)}fin.sort((x,y)=>x-y);return{hit:hit/K*100,med:fin[K/2|0],lo:fin[K*.05|0],hi:fin[K*.95|0]}}
+function plan(a){const pr=a.filter(t=>t.rr),w=a.filter(t=>t.r!=null&&t.r>0),l=a.filter(t=>t.r!=null&&t.r<0);if(!pr.length&&!w.length)return'<div class="m">ریسک و ریوارد را در معامله‌ها ثبت کن.</div>';
+ return`<div class="grid"><div><small>ریوارد برنامه (میانگین)</small><b>${N(pr.length?'1:'+avg(pr.map(t=>t.rr)).toFixed(1):'—')}</b></div><div><small>میانگین R برنده‌ها</small><b class="g">${N(w.length?fmt(avg(w.map(t=>t.r)))+'R':'—')}</b></div><div><small>میانگین R بازنده‌ها</small><b class="r">${N(l.length?fmt(avg(l.map(t=>t.r)))+'R':'—')}</b></div><div><small>پایبندی به قوانین</small><b>${N(a.filter(t=>t.adh!=null).length?Math.round(avg(a.filter(t=>t.adh!=null).map(t=>t.adh)))+'%':'—')}</b></div></div>`}
+function insights(s){const o=[],a=s.a;if(a.length<5)return['حداقل ۵ معامله ثبت کن تا تحلیل شروع شود.'];
+ const bad=grp(a.filter(t=>t.mis&&t.mis!=NONE),t=>t.mis,(x,y)=>x.net-y.net)[0];
+ if(bad&&bad.net<0)o.push(`گران‌ترین اشتباهت «${bad.k}» است: ${bad.n} بار تکرار شده و ${P(bad.net)} هزینه داشته.`);
+ const cl=a.filter(t=>t.mis==NONE),ms=a.filter(t=>t.mis&&t.mis!=NONE);
+ if(cl.length>2&&ms.length>2)o.push(`میانگین معامله‌های بدون اشتباه ${P(sum(cl)/cl.length)} است، ولی معامله‌های همراه با اشتباه ${P(sum(ms)/ms.length)}.`);
+ const af=a.filter(t=>SL.get(t)>=2);if(af.length>=3&&sum(af)/af.length<Math.min(0,s.ex)+(s.ex>0?s.ex*.3:0))o.push(`بعد از ۲ ضرر پشت سر هم میانگین نتیجه‌ات ${P(sum(af)/af.length)} است در حالی که میانگین کلی ${P(s.ex)} است؛ نشانه‌ی تیلت. بعد از ۲ ضرر مکث کن.`);
+ const pr=a.filter(t=>t.rr),wn=a.filter(t=>t.r!=null&&t.r>0),ls=a.filter(t=>t.r!=null&&t.r<0);
+ if(pr.length&&wn.length>=3&&avg(wn.map(t=>t.r))<avg(pr.map(t=>t.rr))*.75)o.push(`ریوارد برنامه‌ات ${avg(pr.map(t=>t.rr)).toFixed(1)} است ولی میانگین سودهایت ${avg(wn.map(t=>t.r)).toFixed(1)}R؛ احتمالاً سود را زود می‌بندی.`);
+ if(ls.length>=3&&avg(ls.map(t=>t.r))<-1.25)o.push(`میانگین ضررت ${avg(ls.map(t=>t.r)).toFixed(1)}R است، یعنی ضررها از ریسک برنامه‌ریزی‌شده بزرگ‌ترند.`);
+ const fu=a.filter(t=>t.adh==100),pa=a.filter(t=>t.adh!=null&&t.adh<100);if(fu.length>=3&&pa.length>=3)o.push(`معامله‌های با رعایت کامل قوانین میانگین ${P(sum(fu)/fu.length)} دارند و بقیه ${P(sum(pa)/pa.length)}.`);
+ const em=grp(a.filter(t=>t.emo),t=>t.emo,(x,y)=>x.net/x.n-y.net/y.n)[0];if(em&&em.n>=3&&em.net<0)o.push(`وقتی «${em.k}» هستی نتیجه‌ات ضعیف است (${P(em.net/em.n)} در هر معامله).`);
+ const sy=grp(a,t=>t.sym);if(sy.length>1&&sy[sy.length-1].net<0)o.push(`ضعیف‌ترین نماد «${sy[sy.length-1].k}» با ${P(sy[sy.length-1].net)} است.`);
+ const su=grp(a,t=>t.setup);if(su.length&&su[0].net>0)o.push(`بهترین ستاپ «${su[0].k}» با ${P(su[0].net)} و وین‌ریت ${su[0].wr.toFixed(0)}% است.`);
+ if(su.length>1&&su[su.length-1].net<0)o.push(`ستاپ «${su[su.length-1].k}» ضرر می‌دهد (${P(su[su.length-1].net)}). بازبینی یا حذفش را در نظر بگیر.`);
+ const wd=grp(a,t=>WD[new Date(t.date+'T12:00').getDay()]);if(wd.length>2&&wd[wd.length-1].net<0)o.push(`بدترین روز هفته‌ات ${wd[wd.length-1].k} است (${P(wd[wd.length-1].net)}).`);
+ const sd=grp(a,t=>t.side=='L'?'خرید':'فروش');if(sd.length==2&&sd[1].net<0)o.push(`معامله‌های «${sd[1].k}» ضرر می‌دهند (${P(sd[1].net)}) ولی «${sd[0].k}» ${P(sd[0].net)} است.`);
+ const rk=a.filter(t=>t.risk);if(rk.length>4){const v=rk.map(t=>t.risk),mx=Math.max(...v),mn=Math.min(...v);if(mx>=2*mn&&mx>=1.5)o.push(`ریسکت ثابت نیست (از ${mn}% تا ${mx}%). ریسک ثابت، نتیجه‌ها را قابل تحلیل‌تر می‌کند.`)}
+ if(s.wr<45&&pr.length&&avg(pr.map(t=>t.rr))<2)o.push(`وین‌ریتت ${s.wr.toFixed(0)}% و ریواردت ${avg(pr.map(t=>t.rr)).toFixed(1)} است؛ این ترکیب سودده نیست. ریوارد را بالاتر ببر.`);
+ if(s.al>s.aw&&s.wr<60)o.push(`میانگین ضررت (${s.al.toFixed(2)}%) از میانگین سودت (${s.aw.toFixed(2)}%) بیشتر است.`);
+ if(s.ml>=4)o.push(`بیشترین ضرر متوالی ${s.ml} معامله بوده. بعد از ۳ ضرر پشت سر هم آن روز را تعطیل کن.`);
+ return o.length?o:['الگوی منفی مشخصی دیده نمی‌شود. به ثبت دقیق ادامه بده.']}
+function prop(a){const td=iso(new Date()),tr=T.filter(t=>t.acc==a.id).sort((x,y)=>x.date.localeCompare(y.date)||x.id-y.id);let c=0,pk=0;tr.forEach(t=>{c+=t.p;pk=Math.max(pk,c)});
+ const dt=tr.filter(t=>t.date==td);let ls=0;dt.forEach(t=>ls=t.p<0?ls+1:0);const dp=sum(dt),cur=a.ddt=='s'?Math.max(0,-c):pk-c,r=[];
+ if(a.dl)r.push(['ضرر امروز',Math.max(0,-dp),a.dl,'%',1]);if(a.dd)r.push(['افت کل',cur,a.dd,'%',1]);if(a.tg)r.push(['تارگت سود',Math.max(0,c),a.tg,'%',0]);
+ if(a.mt)r.push(['معامله امروز',dt.length,a.mt,'',1]);if(a.sl)r.push(['ضرر متوالی',ls,a.sl,'',1]);return r}
+const pbar=([l,v,m,u,bad])=>{const k=Math.min(100,v/m*100);return`<div class="pr"><span>${l}</span><div class="pb"><i style="width:${k}%;background:${bad?(k>=80?'var(--r)':k>=50?'var(--a)':'var(--g)'):'var(--a)'}"></i></div><span>${N(rd(v)+'/'+m+u)}</span></div>`};
+function propv(){return C.accs.map(a=>({a,r:prop(a)})).filter(x=>x.r.length).map(({a,r})=>{const w=r.filter(x=>x[4]&&x[1]/x[2]>=.8);return`${w.length?`<div class="ins" style="border-color:var(--r)">⚠ حساب «${esc(a.name)}»: ${w.map(x=>x[0]).join('، ')} به حد مجاز رسیده یا نزدیک است.</div>`:''}<div class="box"><b>${esc(a.name)}</b> <span class="m">${N(usd(bal(a)))}</span>${r.map(pbar).join('')}</div>`}).join('')}
+function goalv(){if(!C.goal)return'';const m=iso(new Date()).slice(0,7),v=sum(T.filter(t=>t.date.startsWith(m))),k=Math.max(0,Math.min(100,v/C.goal*100));return`<div class="box"><b>هدف این ماه</b> <span class="m">${N(P(v)+' از '+C.goal+'%')}</span><div class="pb" style="margin-top:8px"><i style="width:${k}%;background:var(--a)"></i></div></div>`}
+function bkv(){if(!T.length)return'';const d=C.lastBk?Math.floor((Date.now()-C.lastBk)/864e5):99;return d>=7?`<div class="ins" style="border-color:var(--a)">${C.lastBk?`آخرین بکاپ ${d} روز پیش بوده.`:'هنوز بکاپ نگرفته‌ای.'} <a style="color:var(--a);font-weight:700" onclick="backup()">همین حالا بکاپ بگیر</a></div>`:''}
+function fbar(){const pers=[['day','روز'],['week','هفته'],['month','ماه'],['q','۳ ماه'],['all','همه'],['cus','بازه']],nv=['day','week','month'].includes(F.per),[f,e]=range(),us=k=>[...new Set(T.map(t=>t[k]).filter(Boolean))],s2=(k,l,v)=>`<select onchange="F.${k}=this.value;render(1)"><option value="">${l}: همه</option>${v.map(x=>`<option ${F[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+ return`<div class="seg">${pers.map(([k,l])=>`<button class="${F.per==k?'on':''}" onclick="F.per='${k}';F.off=0;render(1)">${l}</button>`).join('')}</div>`+
+ (nv?`<div class="nv"><button onclick="F.off--;render(1)">›</button><span>${fa(f)}${f!=e?' تا '+fa(e):''}</span><button onclick="F.off++;render(1)" ${F.off>=0?'disabled style="opacity:.3"':''}>‹</button></div>`:'')+
+ (F.per=='cus'?`<div class="row" style="margin-bottom:10px"><input type="date" value="${F.from}" onchange="F.from=this.value;render(1)"><input type="date" value="${F.to}" onchange="F.to=this.value;render(1)"></div>`:'')+
+ `<div class="fb"><select onchange="F.acc=this.value;render(1)"><option value="all">همه حساب‌ها</option>${C.accs.map(a=>`<option value="${a.id}" ${F.acc==a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div><div class="row" style="margin-bottom:8px">${s2('sym','نماد',us('sym'))}${s2('setup','ستاپ',us('setup'))}${s2('mis','اشتباه',us('mis').filter(x=>x!=NONE))}</div><input placeholder="جست‌وجو (نماد، ستاپ، یادداشت…)" value="${esc(F.q)}" onchange="F.q=this.value;render(1)" style="margin-bottom:10px">`}
+/* ---------- render ---------- */
+function render(keep){
+ $('#nav').innerHTML=[['today','امروز'],['journal','ژورنال'],['stats','آنالیز'],['me','پروفیل']].map(([k,l])=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';render()"><svg class="ic" viewBox="0 0 24 24">${IC[k]}</svg>${l}</button>`).join('');
+ $('#fab').style.display=tab=='me'||tab=='stats'?'none':'';
+ let h='';
+ if(tab=='today'){const td=iso(new Date()),a=T.filter(t=>t.date==td);h=`<h1>امروز</h1>${bkv()}<div class="row" style="margin-bottom:10px"><button class="btn o s" onclick="calc()">ماشین‌حساب حجم</button><button class="btn o s" onclick="review('d:${td}')">${C.rev['d:'+td]?'مرور امروز ✓':'مرور امروز'}</button></div>${propv()}${goalv()}${summ(st(a))}${list(a)}`}
+ if(tab=='journal'){const wk=F.per=='week'?'w:'+range()[0]:'';h=`<h1>ژورنال</h1><div class="seg"><button class="${jv=='list'?'on':''}" onclick="jv='list';render(1)">لیست</button><button class="${jv=='cal'?'on':''}" onclick="jv='cal';render(1)">تقویم</button></div>`+(jv=='cal'?calv():`${fbar()}${wk?`<button class="btn o s" style="margin-bottom:10px" onclick="review('${wk}')">${C.rev[wk]?'مرور هفته ✓':'مرور هفته'}</button>`:''}${summ(st(flt()))}${list(flt())}`)}
+ if(tab=='stats'){const a=flt(),s=st(a);h=`<h1>آنالیز</h1>${fbar()}`;
+  if(!a.length)h+='<div class="em">داده‌ای برای تحلیل نیست.</div>';else{
+  const ac=F.acc!='all'?C.accs.find(x=>x.id==F.acc):null,L=(ac&&ac.dd)||10,ORD=['بعد از برد/شروع','بعد از ۱ ضرر','بعد از ۲+ ضرر'],srt=[...a].sort((x,y)=>y.p-x.p);
+  let cmp='';if(['day','week','month'].includes(F.per)){const pr=st(flt(F.off-1));if(pr.n)cmp=`<div class="grid"><div><small>نتیجه دوره قبل</small><b class="${cls(pr.net)}">${N(P(pr.net))}</b></div><div><small>تغییر نسبت به قبل</small><b class="${cls(s.net-pr.net)}">${N(P(s.net-pr.net))}</b></div><div><small>وین‌ریت قبل</small><b>${N(pr.wr.toFixed(0)+'%')}</b></div><div><small>تعداد معامله قبل</small><b>${N(pr.n)}</b></div></div>`}
+  st(a);
+  h+=`<div class="box"><div class="big ${cls(s.net)}"><span data-n="${rd(s.net)}" data-s="%">${P(s.net)}</span></div><div class="m">${N(usd(s.usd))}${ac?' · بالانس '+N(usd(bal(ac))):''}</div>${chart(s.eq)}</div>${cmp}
+  <div class="grid"><div><small>وین‌ریت</small><b>${N(s.wr.toFixed(1)+'%')}</b></div><div><small>پروفیت‌فاکتور</small><b>${N(pf(s.pf))}</b></div><div><small>مجموع R</small><b class="${cls(s.sr)}">${N(fmt(s.sr)+'R')}</b></div><div><small>میانگین R</small><b>${N(s.avgR?fmt(s.avgR)+'R':'—')}</b></div><div><small>میانگین سود</small><b class="g">${N(s.aw.toFixed(2)+'%')}</b></div><div><small>میانگین ضرر</small><b class="r">${N(s.al.toFixed(2)+'%')}</b></div><div><small>امید ریاضی</small><b class="${cls(s.ex)}">${N(P(s.ex))}</b></div><div><small>حداکثر افت</small><b class="r">${N(s.dd.toFixed(2)+'%')}</b></div></div>
+  <h2>نکته‌های تحلیل</h2>${insights(s).map(x=>`<div class="ins">${x}</div>`).join('')}
+  <h2>توزیع R معامله‌ها</h2>${hist(a)}
+  <h2>رفتار بعد از ضرر (میانگین هر معامله)</h2>${bars(grp(a,t=>{const x=SL.get(t);return x>=2?ORD[2]:x==1?ORD[1]:ORD[0]},(x,y)=>ORD.indexOf(x.k)-ORD.indexOf(y.k)),1)}
+  <h2>ریوارد برنامه‌ریزی‌شده در برابر واقعی</h2>${plan(a)}
+  <h2>هزینه اشتباه‌ها</h2>${bars(grp(a,t=>t.mis,(x,y)=>x.net-y.net).filter(r=>r.k!=NONE))}
+  <h2>ستاپ ورود</h2>${bars(grp(a,t=>t.setup))}<h2>ستاپ و نماد</h2>${bars(grp(a,t=>t.setup?t.setup+' · '+t.sym:'').slice(0,8))}
+  <h2>نماد</h2>${bars(grp(a,t=>t.sym))}<h2>حساب</h2>${bars(grp(a,t=>accN(t.acc)))}
+  <h2>پایبندی به قوانین ستاپ</h2>${bars(grp(a,t=>t.adh==null?'':t.adh==100?'رعایت کامل':'رعایت ناقص'),1)}
+  <h2>حالت ذهنی</h2>${bars(grp(a,t=>t.emo),1)}<h2>امتیاز اجرا</h2>${bars(grp(a,t=>t.exe?t.exe+' از ۵':'',(x,y)=>x.k.localeCompare(y.k)),1)}
+  <h2>ریسک هر معامله</h2>${bars(grp(a,t=>t.risk?t.risk+'%':'',(x,y)=>parseFloat(x.k)-parseFloat(y.k)))}<h2>نوع خروج</h2>${bars(grp(a,t=>OUT[t.out]))}
+  <h2>روز هفته</h2>${bars(grp(a,t=>WD[new Date(t.date+'T12:00').getDay()]))}<h2>خرید / فروش</h2>${bars(grp(a,t=>t.side=='L'?'خرید':'فروش'))}
+  <h2>ماهانه</h2>${bars(grp(a,t=>t.date.slice(0,7),(x,y)=>y.k.localeCompare(x.k)).map(r=>({...r,k:new Date(r.k+'-15').toLocaleDateString('fa-IR',{month:'long',year:'2-digit'})})))}
+  <h2>بهترین معامله‌ها</h2>${srt.slice(0,3).map(card).join('')}<h2>بدترین معامله‌ها</h2>${srt.slice(-3).reverse().map(card).join('')}
+  <h2>شبیه‌سازی ریسک (مونت‌کارلو)</h2>${a.length<20?'<div class="m">حداقل ۲۰ معامله لازم است.</div>':(m=>`<div class="box">با نمونه‌گیری از آمار خودت، در ۱۰۰ معامله‌ی بعدی:<div class="grid"><div><small>احتمال افت ≥ ${L}%</small><b class="${m.hit>20?'r':m.hit>5?'':'g'}">${N(m.hit.toFixed(1)+'%')}</b></div><div><small>نتیجه‌ی میانه</small><b class="${cls(m.med)}">${N(P(m.med))}</b></div><div><small>سناریوی بد (۵٪)</small><b class="r">${N(P(m.lo))}</b></div><div><small>سناریوی خوب (۵٪)</small><b class="g">${N(P(m.hi))}</b></div></div></div>`)(monte(a,L))}
+  <button class="btn" onclick="report()">ساخت گزارش تصویری</button><button class="btn o" onclick="csv()">خروجی CSV</button>`}}
+ if(tab=='me')h=`<h1>پروفیل</h1>
+  <div class="box"><b>حساب‌های معاملاتی</b>${C.accs.map(a=>`<div class="li"><span>${esc(a.name)} <span class="m">${N(usd(bal(a)))}</span></span><button class="x" style="color:var(--a)" onclick="accForm(${a.id})">✎</button></div>`).join('')}<button class="btn o s" style="margin-top:10px" onclick="accForm()">+ حساب جدید</button></div>
+  <div class="box"><b>ستاپ‌های ورود</b>${C.setups.map((s,i)=>`<div class="li"><span>${esc(s)} <span class="m">${N((C.rules[s]||[]).length)} قانون</span></span><span><button class="btn o s" onclick="rulesF(${i})">قوانین</button><button class="x" onclick="delList('setups',${i})">×</button></span></div>`).join('')}<button class="btn o s" style="margin-top:10px" onclick="addList('setups','نام ستاپ جدید')">+ ستاپ جدید</button></div>
+  <div class="box"><b>نمادهای دلخواه</b>${C.syms.map((s,i)=>`<div class="li"><span class="n">${esc(s)}</span><button class="x" onclick="delList('syms',${i})">×</button></div>`).join('')||'<div class="m">فهرست پیش‌فرض نمادها فعال است.</div>'}<button class="btn o s" style="margin-top:10px" onclick="addList('syms','نماد جدید (مثلاً EURGBP)')">+ نماد جدید</button></div>
+  <div class="box"><b>هدف ماهانه</b> <span class="m">${C.goal?N(C.goal+'%'):'تنظیم نشده'}</span><br><button class="btn o s" style="margin-top:8px" onclick="setGoal()">تنظیم هدف</button></div>
+  <div class="box"><b>مرورها</b>${Object.keys(C.rev).sort().reverse().slice(0,8).map(k=>`<div class="li" onclick="review('${k}')"><span>${k[0]=='w'?'هفته از ':''}${fa(k.slice(2))}</span><span class="m">${esc(C.rev[k].slice(0,28))}…</span></div>`).join('')||'<div class="m">هنوز مروری ننوشته‌ای.</div>'}</div>
+  <div class="box"><b>تم</b><div class="seg" style="margin:8px 0 0">${[['auto','خودکار'],['dark','تیره'],['light','روشن']].map(([k,l])=>`<button class="${C.theme==k?'on':''}" onclick="C.theme='${k}';saveC();theme();render(1)">${l}</button>`).join('')}</div></div>
+  <div class="box"><b>امنیت</b><p class="m">${C.pin?'قفل با رمز ۴ رقمی فعال است.':'برای محافظت از اطلاعاتت یک رمز ۴ رقمی بگذار.'}</p>${C.pin?`<button class="btn o" onclick="chPin()">تغییر رمز</button>${hasP()?`<button class="btn o" onclick="togBio()">ورود با اثر انگشت / چهره: ${C.bio?'روشن':'خاموش'}</button>`:''}<button class="btn d" onclick="offPin()">غیرفعال‌سازی رمز</button>`:'<button class="btn" onclick="setPin()">فعال‌سازی رمز</button>'}${hasP()?`<button class="btn o" onclick="togSec()">پنهان‌سازی در برنامه‌های اخیر: ${C.sec?'روشن':'خاموش'}</button><p class="m" style="font-size:12px">با روشن بودن، اسکرین‌شات از داخل اپ هم گرفته نمی‌شود.</p>`:''}</div>
+  <div class="box"><b>ابزارها</b><button class="btn o" onclick="calc()">ماشین‌حساب حجم</button><button class="btn o" onclick="csv(1)">خروجی CSV همه معامله‌ها</button></div>
+  <div class="box"><b>بکاپ داده‌ها</b><p class="m">${N(T.length)} معامله ذخیره شده؛ داده‌ها فقط روی همین گوشی‌اند. عکس‌ها هم داخل فایل بکاپ ذخیره می‌شوند. ${C.lastBk?'آخرین بکاپ: '+fa(iso(C.lastBk)):''}</p><button class="btn" onclick="backup()">ساخت بکاپ</button><button class="btn o" onclick="$('#fi').click()">آپلود بکاپ</button><button class="btn d" onclick="wipe()">پاک کردن همه داده‌ها</button></div>`;
+ const m=$('#v');m.innerHTML=h;if(!keep){m.style.animation='none';m.offsetWidth;m.style.animation=''}hyd(m);
+ m.querySelectorAll('[data-n]').forEach(e=>{const v=+e.dataset.n,s=e.dataset.s,t0=performance.now(),id=++seed;(function f(t){if(id!=seed)return;const k=Math.min(1,(t-t0)/600),x=v*(1-Math.pow(1-k,3));e.textContent=(x>0?'+':'')+rd(x)+s;if(k<1)requestAnimationFrame(f);else e.textContent=P(v)})(t0)})}
+const sheet=h=>{$('#shc').innerHTML=h;$('#sh').classList.add('on');hyd($('#shc'))},closeS=()=>$('#sh').classList.remove('on');
+/* ---------- image viewer ---------- */
+function zoom(id,i){view(T.find(t=>t.id==id).imgs,i||0)}
+function view(a,i){vw={a,i};vs();$('#iv').classList.add('on')}
+async function vs(){const i=vw.i;$('#ivi').removeAttribute('src');$('#vc').textContent=(i+1)+' / '+vw.a.length;document.querySelectorAll('.vb').forEach(b=>b.style.display=vw.a.length>1?'':'none');const v=await get('i:'+vw.a[i]);if(i==vw.i&&v)$('#ivi').src=v}
+function vn(d){vw.i=(vw.i+d+vw.a.length)%vw.a.length;vs()}
+let tx=0;$('#iv').addEventListener('touchstart',e=>tx=e.touches[0].clientX);$('#iv').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60&&vw.a.length>1)vn(dx<0?1:-1)});
+/* ---------- trade form ---------- */
+const chs=(id,vs)=>`<div class="ch" data-i="${id}">${vs.map(v=>`<button type="button" onclick="setv('${id}',${v})">${v}</button>`).join('')}</div>`;
+function setv(id,v){$('#'+id).value=v;hl(id);auto()}
+function hl(id){document.querySelectorAll(`[data-i=${id}] button`).forEach(b=>b.classList.toggle('on',b.textContent==$('#'+id).value))}
+function opts(id,cur){const L=id=='fs'?[...SYM,...C.syms.filter(s=>!SYM.includes(s))]:id=='fu'?[...C.setups]:C.accs.map(a=>a.id);
+ let o=id=='fu'?'<option value="">— انتخاب نشده —</option>':'';if(cur&&!L.map(String).includes(String(cur)))L.push(cur);
+ o+=L.map(v=>`<option value="${esc(v)}" ${String(v)==String(cur)?'selected':''}>${id=='fa'?esc(accN(v)):esc(v)}</option>`).join('');
+ return o+`<option value="__new">${id=='fs'?'+ نماد دیگر':id=='fu'?'+ افزودن ستاپ ورود جدید':'+ افزودن حساب جدید'}</option>`}
+function nw(id){const e=$('#'+id);if(e.value!='__new')return;let v;
+ if(id=='fa'){const n=prompt('نام حساب؟'),z=n&&parseFloat(prompt('سایز حساب (دلار)؟ مثلاً 1000 یا 100000'));if(n&&z>0){v=Date.now();C.accs.push({id:v,name:n,size:z})}}
+ else{const n=(prompt(id=='fs'?'نماد (مثلاً EURGBP)':'نام ستاپ ورود')||'').trim();if(n){v=id=='fs'?n.toUpperCase():n;(id=='fs'?C.syms:C.setups).push(v)}}
+ saveC();e.innerHTML=opts(id,v||fs.prev[id]);prev()}
+function po(o){fs.out=o;document.querySelectorAll('[data-i=out] button').forEach(b=>b.classList.toggle('on',b.dataset.o==o));auto()}
+function ps(s){fs.side=s;document.querySelectorAll('[data-i=side] button').forEach(b=>b.classList.toggle('on',b.dataset.o==s))}
+function pt(g,v){fs[g]=String(fs[g])==String(v)?null:v;document.querySelectorAll(`[data-i=${g}] button`).forEach(b=>b.classList.toggle('on',String(b.dataset.o)==String(fs[g])))}
+function auto(){if(!fs.touched){const k=parseFloat($('#fr').value)||0,rr=parseFloat($('#frr').value)||0,v=fs.out=='TP'?k*rr:fs.out=='SL'?-k:fs.out=='BE'?0:null;if(v!=null)$('#fp').value=rd(v)}prev()}
+function prev(){const p=parseFloat($('#fp').value),k=parseFloat($('#fr').value),a=C.accs.find(x=>x.id==$('#fa').value),f=parseFloat($('#ff').value)||0;fs.prev={fs:$('#fs').value,fu:$('#fu').value,fa:$('#fa').value};
+ const pn=a?p-f/a.size*100:p;$('#pr').innerHTML=isNaN(p)?'':`${k>0?`<b class="${cls(pn)}">${N(fmt(pn/k)+'R')}</b> · `:''}${a?`<b class="${cls(pn)}">${N((pn>=0?'+':'−')+'$'+Math.abs(rd(pn/100*a.size)).toLocaleString('en'))}</b>`:''}`}
+function mch(){$('#fmo').style.display=$('#fm').value=='__o'?'':'none'}
+function rl(){const s=$('#fu').value,R=C.rules[s]||[],ch=s==fs.cs?fs.chk:[];$('#rl').innerHTML=R.length?`<label>قوانین ورود (تیک بزن)</label>`+R.map((r,i)=>`<label class="ck"><input type="checkbox" data-r="${i}" ${ch&&ch[i]?'checked':''}>${esc(r)}</label>`).join(''):''}
+function openF(id,dup){const src=T.find(t=>t.id==id)||null;ed=dup?null:src;
+ const t=dup?{...src,date:iso(new Date()),p:null,p0:null,note:'',imgs:[],chk:[],fee:0}:src||{date:iso(new Date()),side:'L',sym:'EURUSD',acc:F.acc!='all'?+F.acc:C.accs[0].id,mis:NONE,out:'TP',risk:1,rr:2},cm=!MIS.includes(t.mis);
+ fs={side:t.side,out:t.out,touched:!!ed,emo:t.emo||null,exe:t.exe||null,cs:t.setup,chk:t.chk||[]};ims=[...(t.imgs||[])];
+ sheet(`<h1>${ed?'ویرایش معامله':'معامله جدید'}</h1>
+ <div class="row"><div><label>حساب</label><select id="fa" onchange="nw('fa');prev()">${opts('fa',t.acc)}</select></div><div><label>تاریخ</label><input id="fd" type="date" value="${t.date}"></div></div>
+ <div class="row"><div><label>نماد</label><select id="fs" onchange="nw('fs')" style="direction:ltr">${opts('fs',t.sym)}</select></div><div><label>جهت</label><div class="ch" data-i="side"><button type="button" class="L ${t.side=='L'?'on':''}" data-o="L" onclick="ps('L')">خرید</button><button type="button" class="S ${t.side=='S'?'on':''}" data-o="S" onclick="ps('S')">فروش</button></div></div></div>
+ <label>ستاپ ورود</label><select id="fu" onchange="nw('fu');rl()">${opts('fu',t.setup)}</select><div id="rl"></div>
+ <label>ریسک معامله (درصد از حساب)</label>${chs('fr',[0.5,1,1.5,2])}<input id="fr" type="number" inputmode="decimal" step="any" value="${t.risk??''}" oninput="hl('fr');auto()" style="direction:ltr">
+ <label>ریسک به ریوارد (۱ به ...)</label>${chs('frr',[1,1.5,2,3,4])}<input id="frr" type="number" inputmode="decimal" step="any" value="${t.rr??''}" oninput="hl('frr');auto()" style="direction:ltr">
+ <label>نتیجه معامله</label><div class="ch" data-i="out">${Object.entries(OUT).map(([k,l])=>`<button type="button" data-o="${k}" class="${t.out==k?'on':''}" onclick="po('${k}')">${l}</button>`).join('')}</div>
+ <label>نتیجه به درصد (سود +، ضرر −)</label><input id="fp" type="number" inputmode="decimal" step="any" value="${t.p0??t.p??''}" oninput="fs.touched=true;prev()" style="direction:ltr"><div id="pr" style="margin-top:4px"></div>
+ <label>اشتباه</label><select id="fm" onchange="mch()">${MIS.map(m=>`<option ${t.mis==m?'selected':''}>${m}</option>`).join('')}<option value="__o" ${cm?'selected':''}>اشتباه دیگر…</option></select>
+ <input id="fmo" placeholder="اشتباه را بنویس" value="${cm?esc(t.mis):''}" style="margin-top:6px;display:${cm?'':'none'}">
+ <details><summary class="m">روانشناسی و هزینه (اختیاری)</summary><label>حالت ذهنی</label><div class="ch" data-i="emo">${EMO.map(e=>`<button type="button" data-o="${e}" class="${t.emo==e?'on':''}" onclick="pt('emo','${e}')">${e}</button>`).join('')}</div><label>امتیاز اجرا (۱ تا ۵)</label><div class="ch" data-i="exe">${[1,2,3,4,5].map(e=>`<button type="button" data-o="${e}" class="${t.exe==e?'on':''}" onclick="pt('exe',${e})">${e}</button>`).join('')}</div><label>کارمزد / سواپ ($)</label><input id="ff" type="number" inputmode="decimal" step="any" value="${t.fee||''}" oninput="prev()" style="direction:ltr"></details>
+ <label>یادداشت</label><textarea id="fn" rows="3">${esc(t.note)}</textarea>
+ <label>عکس‌های معامله (چند عکس)</label><input type="file" accept="image/*" multiple onchange="pick(this)"><div id="pv"></div>
+ <button class="btn" onclick="saveT()">ذخیره</button>${ed?`<button class="btn o" onclick="openF(${ed.id},1)">کپی معامله</button><button class="btn d" onclick="delT()">حذف معامله</button>`:''}<button class="btn o" onclick="closeS()">بستن</button>`);
+ hl('fr');hl('frr');prev();pv();rl()}
+function pv(){$('#pv').innerHTML=ims.length?`<div class="ig">${ims.map((x,i)=>`<div><img data-h="${x}" onclick="view(ims,${i})"><button type="button" class="x2" onclick="ims.splice(${i},1);pv()">×</button></div>`).join('')}</div>`:'';hyd($('#pv'))}
+async function pick(i){const fl=[...i.files];i.value='';for(const f of fl){const id=await addImg(await rf(f));if(id){ims.push(id);pv()}}}
+async function saveT(){const p0=parseFloat($('#fp').value);if(isNaN(p0)){alert('نتیجه معامله را وارد کن.');return}
+ const risk=parseFloat($('#fr').value)||null,rr=parseFloat($('#frr').value)||null,acc=+$('#fa').value,a=C.accs.find(x=>x.id==acc),fee=parseFloat($('#ff').value)||0,p=p0-(a?fee/a.size*100:0);let mis=$('#fm').value;if(mis=='__o')mis=$('#fmo').value.trim()||'اشتباه دیگر';
+ const s=$('#fu').value,R=C.rules[s]||[],chk=[...document.querySelectorAll('[data-r]')].map(e=>e.checked),adh=R.length?Math.round(chk.filter(Boolean).length/R.length*100):null;
+ const t={id:ed?ed.id:Date.now(),date:$('#fd').value,acc,sym:$('#fs').value,side:fs.side,setup:s,risk,rr,out:fs.out,p0,fee,p,r:risk?p/risk:null,u:a?p/100*a.size:0,mis,note:$('#fn').value,imgs:ims,chk,adh,emo:fs.emo||'',exe:fs.exe||null};
+ if(ed)T[T.indexOf(ed)]=t;else T.push(t);await save();closeS();render(1)}
+async function delT(){if(confirm('این معامله حذف شود؟')){T=T.filter(t=>t!==ed);await save();closeS();render(1);orph()}}
+/* ---------- accounts, setups, goals, reviews, calc ---------- */
+function accForm(id){const a=C.accs.find(x=>x.id==id)||{name:'',size:'',ddt:'t'},f=(i,l,v)=>`<div><label>${l}</label><input id="${i}" type="number" inputmode="decimal" step="any" value="${v||''}" style="direction:ltr"></div>`;
+ sheet(`<h1>${id?'ویرایش حساب':'حساب جدید'}</h1><label>نام حساب</label><input id="an" value="${esc(a.name)}"><div class="row">${f('az','سایز اولیه ($)',a.size)}</div><h2>قوانین پراپ / ریسک (اختیاری؛ خالی = غیرفعال)</h2><div class="row">${f('adl','حد ضرر روزانه %',a.dl)}${f('add','حداکثر افت کل %',a.dd)}</div><label>نوع افت کل</label><select id="at"><option value="t" ${a.ddt!='s'?'selected':''}>شناور (از اوج بالانس)</option><option value="s" ${a.ddt=='s'?'selected':''}>ثابت (از بالانس اولیه)</option></select><div class="row">${f('atg','تارگت سود %',a.tg)}${f('amt','حداکثر معامله روزانه',a.mt)}</div><div class="row">${f('asl','توقف بعد از N ضرر متوالی',a.sl)}</div>
+ <button class="btn" onclick="saveAcc(${id||0})">ذخیره</button>${id?`<button class="btn o" onclick="cash(${id})">ثبت واریز / برداشت</button><button class="btn d" onclick="delAcc(${id})">حذف حساب</button>`:''}<button class="btn o" onclick="closeS()">بستن</button>`)}
+function saveAcc(id){const g=i=>parseFloat($('#'+i).value)||0,n=$('#an').value.trim(),z=g('az');if(!n||!(z>0)){alert('نام و سایز حساب را وارد کن.');return}
+ const o={name:n,size:z,dl:g('adl'),dd:g('add'),ddt:$('#at').value,tg:g('atg'),mt:g('amt'),sl:g('asl')};if(id)Object.assign(C.accs.find(x=>x.id==id),o);else C.accs.push({id:Date.now(),...o});saveC();closeS();render(1)}
+function cash(id){const v=parseFloat(prompt('مبلغ واریز (مثبت) یا برداشت (منفی) به دلار؟'));if(v){C.cash.push({id:Date.now(),acc:id,date:iso(new Date()),amt:v});saveC();closeS();render(1)}}
+async function delAcc(id){if(C.accs.length<2){alert('حداقل یک حساب باید باقی بماند.');return}const n=T.filter(t=>t.acc==id).length;if(confirm(n?`این حساب ${n} معامله دارد که حذف می‌شوند. ادامه؟`:'حساب حذف شود؟')){C.accs=C.accs.filter(a=>a.id!=id);C.cash=C.cash.filter(c=>c.acc!=id);T=T.filter(t=>t.acc!=id);if(F.acc==id)F.acc='all';await save();saveC();closeS();render(1);orph()}}
+function addList(k,q){const n=(prompt(q)||'').trim();if(n){C[k].push(k=='syms'?n.toUpperCase():n);saveC();render(1)}}
+function delList(k,i){C[k].splice(i,1);saveC();render(1)}
+function rulesF(i){const s=C.setups[i],R=C.rules[s]||[];sheet(`<h1>قوانین «${esc(s)}»</h1><p class="m">شرط‌هایی که قبل از ورود باید چک شوند. موقع ثبت معامله فقط تیک می‌زنی.</p>${R.map((r,j)=>`<div class="li"><span>${esc(r)}</span><button class="x" onclick="delRule(${i},${j})">×</button></div>`).join('')}<button class="btn o" onclick="addRule(${i})">+ قانون جدید</button><button class="btn" onclick="closeS();render(1)">بستن</button>`)}
+function addRule(i){const n=(prompt('متن قانون (مثلاً: هم‌جهت با روند ۴ ساعته)')||'').trim();if(n){const s=C.setups[i];(C.rules[s]=C.rules[s]||[]).push(n);saveC();rulesF(i)}}
+function delRule(i,j){C.rules[C.setups[i]].splice(j,1);saveC();rulesF(i)}
+function setGoal(){const v=parseFloat(prompt('هدف سود ماهانه (درصد)؟ برای حذف 0 بنویس',C.goal||''));if(!isNaN(v)){C.goal=v;saveC();render(1)}}
+function review(k){const w=k[0]=='w';sheet(`<h1>${w?'مرور هفته':'مرور روز'}</h1><p class="m">${w?'بهترین و بدترین کار این هفته چه بود؟ کدام قانون را شکستم؟ هفته‌ی بعد روی چه چیزی تمرکز می‌کنم؟':'قوانینم را رعایت کردم؟ بزرگ‌ترین اشتباه امروز چه بود؟ فردا چه چیزی را بهتر انجام می‌دهم؟'}</p><textarea id="rv" rows="8">${esc(C.rev[k]||'')}</textarea><button class="btn" onclick="saveRev('${k}')">ذخیره</button><button class="btn o" onclick="closeS()">بستن</button>`)}
+function saveRev(k){const v=$('#rv').value.trim();if(v)C.rev[k]=v;else delete C.rev[k];saveC();closeS();render(1)}
+function calc(){sheet(`<h1>ماشین‌حساب حجم</h1><label>حساب</label><select id="xa" onchange="ccalc()">${C.accs.map(a=>`<option value="${a.id}">${esc(a.name)} (${usd(bal(a))})</option>`).join('')}</select><div class="row"><div><label>ریسک (%)</label><input id="xr" type="number" value="1" step="any" oninput="ccalc()" style="direction:ltr"></div><div><label>فاصله استاپ (پیپ/پوینت)</label><input id="xs" type="number" step="any" oninput="ccalc()" style="direction:ltr"></div></div><label>ارزش هر پیپ برای ۱ لات ($)</label><input id="xp" type="number" value="10" step="any" oninput="ccalc()" style="direction:ltr"><p class="m" style="font-size:12px">برای بیشتر جفت‌ارزهای دلاری و طلا (هر ۰.۱ دلار = ۱ پیپ) حدود ۱۰ دلار است؛ برای بقیه از کارگزارت چک کن.</p><div class="box" id="xo" style="margin-top:10px"></div><button class="btn o" onclick="closeS()">بستن</button>`);ccalc()}
+function ccalc(){const a=C.accs.find(x=>x.id==$('#xa').value),r=+$('#xr').value,s=+$('#xs').value,p=+$('#xp').value,ru=bal(a)*r/100;$('#xo').innerHTML=`ریسک: <b>${N(usd(ru))}</b>`+(s>0&&p>0?`<div class="big g">${N((ru/(s*p)).toFixed(2))}</div><span class="m">لات</span>`:'<div class="m">فاصله استاپ را وارد کن.</div>')}
+/* ---------- calendar ---------- */
+const JF=new Intl.DateTimeFormat('fa-IR-u-nu-latn',{year:'numeric',month:'numeric',day:'numeric'});
+function jd(d){const o={};JF.formatToParts(d).forEach(p=>{if(p.type=='year'||p.type=='relatedYear')o.y=+p.value;if(p.type=='month')o.m=+p.value;if(p.type=='day')o.d=+p.value});return o}
+function calv(){let b=new Date();b.setHours(12);b.setDate(b.getDate()-jd(b).d+1);
+ for(let k=0;k<Math.abs(co);k++){if(co>0){const m=jd(b).m;for(let g=0;g<40&&jd(b).m==m;g++)b.setDate(b.getDate()+1)}else{b.setDate(b.getDate()-1);const m=jd(b).m;for(let g=0;g<40;g++){const q=new Date(b);q.setDate(q.getDate()-1);if(jd(q).m!=m)break;b=q}}}
+ const m0=jd(b).m,days=[];for(let d=new Date(b),g=0;jd(d).m==m0&&g<32;d.setDate(d.getDate()+1),g++)days.push({date:iso(d),j:jd(d).d,c:(d.getDay()+1)%7});
+ const a=T.filter(t=>t.date>=days[0].date&&t.date<=days[days.length-1].date&&(F.acc=='all'||t.acc==F.acc)),dm={};a.forEach(t=>(dm[t.date]=dm[t.date]||[]).push(t));
+ const mx=Math.max(1,...Object.values(dm).map(x=>Math.abs(sum(x)))),td=iso(new Date());
+ const cells=days.map(d=>{const x=dm[d.date],v=x?sum(x):0;return`<div class="cl ${sel==d.date?'sl':''} ${d.date==td?'td':''}" style="${x?`background:rgba(${v>0?'76,195,161':v<0?'238,107,110':'141,149,165'},${(.18+Math.min(.5,Math.abs(v)/mx*.5)).toFixed(2)})`:''}" onclick="sel='${d.date}';render(1)"><i>${d.j.toLocaleString('fa-IR')}</i>${x?`<b class="n">${rd(v)}</b>`:''}</div>`}).join('');
+ const sd=sel>=days[0].date&&sel<=days[days.length-1].date?T.filter(t=>t.date==sel&&(F.acc=='all'||t.acc==F.acc)):[];
+ return`<div class="nv"><button onclick="co--;render(1)">›</button><b>${b.toLocaleDateString('fa-IR',{month:'long',year:'numeric'})}</b><button onclick="co++;render(1)" ${co>=0?'disabled style="opacity:.3"':''}>‹</button></div>
+ <div class="fb"><select onchange="F.acc=this.value;render(1)"><option value="all">همه حساب‌ها</option>${C.accs.map(x=>`<option value="${x.id}" ${F.acc==x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>${summ(st(a))}
+ <div class="cal" style="margin-top:12px">${['ش','ی','د','س','چ','پ','ج'].map(x=>`<span class="m" style="text-align:center;font-size:12px">${x}</span>`).join('')}${'<span></span>'.repeat(days[0].c)}${cells}</div>
+ ${sd.length?list(sd):'<div class="em">برای دیدن معامله‌های یک روز، روی آن بزن.</div>'}`}
+/* ---------- security ---------- */
+const hash=async x=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tj:'+x));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}catch{let h=0;for(const c of 'tj:'+x)h=(h*31+c.charCodeAt(0))|0;return'x'+h}};
+const PV=()=>Capacitor.Plugins.Privacy;
+function askPin(title,cancel,note){return new Promise(res=>{let p='';const el=$('#lk');el.style.display='flex';
+ const draw=()=>{el.innerHTML=`<svg width="56" height="56" viewBox="0 0 100 100">${LOGO}</svg><h1 style="margin:12px 0 4px">${title}</h1><div class="m r" style="min-height:26px">${note||''}</div><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<p.length?'f':''}"></i>`).join('')}</div><div class="kpd">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button onclick="KP('${k}')">${k}</button>`).join('')}</div>${cancel?'<button class="btn o s" style="margin-top:16px" onclick="KP(\'x\')">انصراف</button>':C.bio&&hasP()?'<button class="btn o s" style="margin-top:16px" onclick="KP(\'b\')">اثر انگشت / چهره</button>':''}`};
+ window.KP=k=>{if(k=='x'){el.style.display='none';res(null);return}if(k=='b'){PV().auth().then(()=>{el.style.display='none';res('__bio')}).catch(()=>{});return}if(k=='⌫')p=p.slice(0,-1);else if(p.length<4)p+=k;draw();if(p.length==4)setTimeout(()=>{el.style.display='none';res(p)},120)};draw()})}
+async function unlock(){const el=$('#lk');el.style.display='flex';el.innerHTML=`<svg width="56" height="56" viewBox="0 0 100 100">${LOGO}</svg>`;
+ if(C.bio&&hasP()){try{await PV().auth();el.style.display='none';return}catch{}}
+ let note='';for(;;){const p=await askPin('رمز را وارد کن',false,note);if(p=='__bio'||(p&&await hash(p)==C.pin))return;note='رمز اشتباه است'}}
+async function chk(){const p=await askPin('رمز فعلی',true);return !!p&&await hash(p)==C.pin}
+async function setPin(){const a=await askPin('رمز جدید',true);if(!a)return;const b=await askPin('تکرار رمز',true);if(!b)return;if(a!=b){alert('دو رمز یکسان نبودند.');return}C.pin=await hash(a);await saveC();render(1)}
+async function chPin(){if(await chk())setPin()}
+async function offPin(){if(await chk()){C.pin='';C.bio=false;await saveC();render(1)}}
+async function togBio(){if(C.bio){C.bio=false}else{try{if(!(await PV().available()).ok){alert('روی این گوشی اثر انگشت یا چهره فعال نیست.');return}await PV().auth();C.bio=true}catch{return}}await saveC();render(1)}
+async function togSec(){C.sec=!C.sec;await saveC();applySec();render(1)}
+function applySec(){if(hasP())PV().setSecure({on:!!C.sec}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(C.pin&&hid&&Date.now()-hid>30000&&$('#lk').style.display!='flex')unlock()});
+/* ---------- export / backup ---------- */
+async function shareF(name,data,b64,mime){const Pl=window.Capacitor&&Capacitor.Plugins;
+ if(Pl&&Pl.Filesystem&&Pl.Share){const o={path:name,data,directory:'CACHE'};if(!b64)o.encoding='utf8';const r=await Pl.Filesystem.writeFile(o);await Pl.Share.share({title:name,url:r.uri,dialogTitle:'ذخیره / ارسال'})}
+ else{const a=document.createElement('a');a.href=b64?'data:'+mime+';base64,'+data:URL.createObjectURL(new Blob([data],{type:mime}));a.download=name;a.click()}}
+async function backup(){try{const im={},th={};for(const t of T)for(const id of t.imgs){im[id]=await get('i:'+id);th[id]=await get('h:'+id)}
+ await shareF('tradr-journal-backup-'+iso(new Date())+'.json',JSON.stringify({app:'tradr-journal',v:3,t:T,c:{...C,pin:'',bio:false},im,th}),false,'application/json');C.lastBk=Date.now();await saveC();render(1)}
+ catch(e){if(!/cancel/i.test(String(e&&e.message||e)))alert('ساخت بکاپ ناموفق بود: '+(e&&e.message))}}
+function csv(all){const a=(all?T:flt()).slice().sort((x,y)=>x.date.localeCompare(y.date)),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',H=['تاریخ','حساب','نماد','جهت','ستاپ','ریسک%','RR','خروج','نتیجه%','R','دلار','اشتباه','حالت ذهنی','امتیاز اجرا','پایبندی%','یادداشت'];
+ if(!a.length){alert('معامله‌ای برای خروجی نیست.');return}
+ shareF('tradr-journal-'+iso(new Date())+'.csv','\ufeff'+[H.map(q).join(','),...a.map(t=>[t.date,accN(t.acc),t.sym,t.side=='L'?'Buy':'Sell',t.setup,t.risk,t.rr,OUT[t.out],rd(t.p),t.r!=null?rd(t.r):'',rd(t.u||0),t.mis,t.emo,t.exe,t.adh,t.note].map(q).join(','))].join('\n'),false,'text/csv').catch(()=>{})}
+async function report(){const a=flt(),s=st(a);if(!a.length){alert('داده‌ای نیست.');return}try{await document.fonts.load('700 40px Vz')}catch{}
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),dk=document.documentElement.dataset.theme=='dark',bg=dk?'#0e1116':'#f2f4f8',fg=dk?'#eceef2':'#161a22',mu='#8d95a5',cd=dk?'#171b23':'#ffffff';
+ x.direction='rtl';x.fillStyle=bg;x.fillRect(0,0,1080,1350);
+ const tx=(t,px,py,sz,col,w,al)=>{x.textAlign=al||'right';x.font=`${w||500} ${sz}px Vz,sans-serif`;x.fillStyle=col||fg;x.fillText(String(t),px,py)},box=(a1,b1,w,h)=>{x.fillStyle=cd;x.beginPath();x.roundRect?x.roundRect(a1,b1,w,h,24):x.rect(a1,b1,w,h);x.fill()};
+ const[f,e]=range();tx('Tradr Journal',1020,110,48,'#e6b655',800);tx(F.per=='all'?'گزارش کل':'گزارش '+fa(f)+(f!=e?' تا '+fa(e):''),1020,170,32,mu);tx(F.acc=='all'?'همه حساب‌ها':accN(F.acc),1020,215,28,mu);
+ tx(P(s.net),540,380,130,s.net>=0?'#4cc3a1':'#ee6b6e',800,'center');tx(usd(s.usd)+' · '+s.n+' معامله',540,445,36,mu,500,'center');
+ [['وین‌ریت',s.wr.toFixed(0)+'%'],['پروفیت‌فاکتور',pf(s.pf)],['مجموع R',fmt(s.sr)+'R'],['میانگین سود',s.aw.toFixed(2)+'%'],['میانگین ضرر',s.al.toFixed(2)+'%'],['حداکثر افت',s.dd.toFixed(2)+'%']].forEach(([l,v],i)=>{const cx=200+(i%3)*340,cy=540+Math.floor(i/3)*170;box(cx-150,cy-60,300,140);tx(v,cx,cy+20,46,fg,800,'center');tx(l,cx,cy+62,26,mu,500,'center')});
+ box(40,880,1000,300);if(s.eq.length>1){const w=920,h=240,mx=Math.max(0,...s.eq),mn=Math.min(0,...s.eq),y=v=>1160-(v-mn)/((mx-mn)||1)*h;x.strokeStyle=s.net>=0?'#4cc3a1':'#ee6b6e';x.lineWidth=5;x.lineJoin='round';x.beginPath();s.eq.forEach((v,i)=>{const px=80+i/(s.eq.length-1)*w;i?x.lineTo(px,y(v)):x.moveTo(px,y(v))});x.stroke()}
+ const su=grp(a,t=>t.setup)[0],bd=grp(a.filter(t=>t.mis&&t.mis!=NONE),t=>t.mis,(p,q)=>p.net-q.net)[0];
+ if(su)tx('بهترین ستاپ: '+su.k+' ('+P(su.net)+')',1020,1235,30,fg);if(bd)tx('گران‌ترین اشتباه: '+bd.k+' ('+P(bd.net)+')',1020,1285,30,'#ee6b6e');
+ try{await shareF('tradr-report-'+iso(new Date())+'.png',c.toDataURL('image/png').split(',')[1],true,'image/png')}catch(e){if(!/cancel/i.test(String(e&&e.message||e)))alert('ساخت گزارش ناموفق بود.')}}
+$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(d.app!='tradr-journal'||!Array.isArray(d.t))throw 0;
+ const dc=d.c;if(dc){(dc.accs||[]).forEach(a=>{if(!C.accs.some(x=>x.id==a.id))C.accs.push(a)});['setups','syms'].forEach(k=>(dc[k]||[]).forEach(s=>{if(!C[k].includes(s))C[k].push(s)}));Object.entries(dc.rules||{}).forEach(([k,v])=>{if(!C.rules[k])C.rules[k]=v});Object.entries(dc.rev||{}).forEach(([k,v])=>{if(!(k in C.rev))C.rev[k]=v});(dc.cash||[]).forEach(z=>{if(!C.cash.some(y=>y.id==z.id))C.cash.push(z)})}
+ for(const id in d.im||{}){await put('i:'+id,d.im[id]);if(d.th&&d.th[id])await put('h:'+id,d.th[id])}
+ const ids=new Set(T.map(t=>t.id)),add=d.t.filter(t=>!ids.has(t.id));add.forEach(norm);T=T.concat(add);await mig();await save();await saveC();render(1);alert(add.length+' معامله جدید بازیابی شد.')}catch{alert('این فایل بکاپ معتبر نیست.')}e.target.value=''};r.readAsText(f)};
+function wipe(){sheet(`<h1 class="r">پاک کردن همه داده‌ها</h1><p>همه معامله‌ها و عکس‌ها برای همیشه حذف می‌شوند و برگشتی ندارد.</p><button class="btn o" onclick="closeS();backup()">اول بکاپ بگیر</button><label>برای تأیید، کلمه «حذف» را بنویس</label><input id="wc" autocomplete="off" oninput="const ok=this.value.trim()=='حذف';$('#wb').disabled=!ok;$('#wb').style.opacity=ok?1:.4"><button class="btn" id="wb" disabled style="background:var(--r);color:#fff;opacity:.4" onclick="doWipe()">حذف همه داده‌ها</button><button class="btn o" onclick="closeS()">انصراف</button>`)}
+async function doWipe(){if(C.pin&&!await chk())return;T=[];await save();closeS();render(1);orph()}
+$('#lg').innerHTML=LOGO;
+(async()=>{const c=await get('c');if(c)C={...C,...c};T=(await get('t'))||[];T.forEach(norm);await mig();theme();render();if(C.pin)unlock();applySec();orph();
+ setTimeout(()=>$('#sp').classList.add('out'),1900);
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))navigator.serviceWorker.register('sw.js')}catch{}})();
+</script></body></html>
