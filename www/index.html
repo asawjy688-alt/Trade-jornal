@@ -1,131 +1,201 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<html lang="fa" dir="rtl" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tradr Journal</title>
 <style>
-:root{--bg:#101319;--s:#181c24;--s2:#1f2430;--t:#e8eaee;--m:#8b93a1;--g:#4cc3a1;--r:#ee6b6e;--a:#8fa8ff;color-scheme:dark}
+@font-face{font-family:Vz;src:url(fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root,[data-theme=dark]{--bg:#0e1116;--s:#171b23;--s2:#212733;--t:#eceef2;--m:#8d95a5;--g:#4cc3a1;--r:#ee6b6e;--a:#e6b655;--on:#0e1116;--sh:0 8px 24px #0006;color-scheme:dark}
+[data-theme=light]{--bg:#f2f4f8;--s:#fff;--s2:#e8ecf2;--t:#161a22;--m:#68718a;--g:#12906f;--r:#d6454a;--a:#b07d17;--on:#fff;--sh:0 8px 24px #1a2a4a1a;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--t);font:15px/1.6 system-ui,"Vazirmatn",Tahoma,sans-serif;padding:env(safe-area-inset-top) 0 calc(70px + env(safe-area-inset-bottom))}
-main{padding:16px;max-width:560px;margin:auto}
-h1{font-size:22px;margin:8px 0 14px}h2{font-size:15px;color:var(--m);font-weight:500;margin:22px 0 8px}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.7 Vz,system-ui,Tahoma,sans-serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom));transition:background .3s}
+main{padding:16px;max-width:560px;margin:auto;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:24px;font-weight:800;margin:8px 0 14px}h2{font-size:14px;color:var(--m);font-weight:600;margin:24px 0 8px}
 .g{color:var(--g)}.r{color:var(--r)}.m{color:var(--m)}.n{direction:ltr;unicode-bidi:isolate;display:inline-block}
-.box{background:var(--s);border-radius:14px;padding:14px;margin-bottom:10px}
-.big{font-size:34px;font-weight:700;line-height:1.2}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid>div{background:var(--s);border-radius:12px;padding:10px 12px}
+.box{background:var(--s);border-radius:18px;padding:16px;margin-bottom:10px;box-shadow:var(--sh)}
+.big{font-size:38px;font-weight:800;line-height:1.25}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.grid>div{background:var(--s);border-radius:14px;padding:10px 14px}
 .grid small{display:block;color:var(--m);font-size:12px}.grid b{font-size:18px}
-.tr{display:flex;gap:10px;align-items:center;background:var(--s);border-radius:12px;padding:10px 12px;margin-bottom:8px}
-.tr img{width:44px;height:44px;border-radius:8px;object-fit:cover}.tr .f{flex:1;min-width:0}
-.tag{font-size:11px;padding:1px 8px;border-radius:99px;background:var(--s2);color:var(--m);margin-inline-end:4px}
+.tr{display:flex;gap:12px;align-items:center;background:var(--s);border-radius:16px;padding:11px 14px;margin-bottom:8px}
+.tr img,.th{width:46px;height:46px;border-radius:10px;object-fit:cover}.tr .f{flex:1;min-width:0}
+.tag{display:inline-block;font-size:11px;line-height:1.7;padding:0 9px;border-radius:99px;background:var(--s2);color:var(--m);margin-inline-end:4px}
 .L{color:var(--g)}.S{color:var(--r)}
-.seg{display:flex;background:var(--s);border-radius:10px;padding:3px;margin-bottom:12px}
-.seg button{flex:1;border:0;background:none;color:var(--m);padding:7px;border-radius:8px;font:inherit}
-.seg .on{background:var(--s2);color:var(--t)}
-nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--s);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--s2)}
-nav button{flex:1;border:0;background:none;color:var(--m);padding:13px 0;font:inherit}nav .on{color:var(--a)}
-.fab{position:fixed;bottom:calc(74px + env(safe-area-inset-bottom));inset-inline-start:18px;width:56px;height:56px;border-radius:50%;border:0;background:var(--a);color:#101319;font-size:30px}
-.nv{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.nv button{background:var(--s);border:0;color:var(--t);border-radius:8px;padding:6px 14px;font-size:16px}
-.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.bar>span:first-child{width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar i{display:block;height:8px;border-radius:4px}.bar .tk{flex:1;display:flex;direction:ltr}
-.ins{border-inline-start:3px solid var(--a);padding:8px 12px;background:var(--s);border-radius:8px;margin-bottom:8px;font-size:14px}
-.sh{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:9}.sh.on{display:flex}
-.sh>div{background:var(--s);width:100%;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-label{display:block;font-size:12px;color:var(--m);margin:10px 0 4px}
-input,select,textarea{width:100%;background:var(--s2);border:1px solid transparent;color:var(--t);border-radius:10px;padding:10px;font:inherit}
+.seg{display:flex;background:var(--s);border-radius:12px;padding:3px;margin-bottom:10px;gap:2px;overflow:auto}
+.seg button{flex:1;border:0;background:none;color:var(--m);padding:7px 10px;border-radius:9px;font:inherit;font-size:13px;white-space:nowrap;transition:.2s}
+.seg .on{background:var(--a);color:var(--on);font-weight:700}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--s);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px #0003}
+nav button{flex:1;border:0;background:none;color:var(--m);padding:10px 0 8px;font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px}nav .on{color:var(--a)}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fab{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom));inset-inline-start:18px;width:58px;height:58px;border-radius:20px;border:0;background:var(--a);color:var(--on);font-size:32px;box-shadow:var(--sh);transition:transform .15s}.fab:active{transform:scale(.9)}
+.nv{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.nv button{background:var(--s);border:0;color:var(--t);border-radius:10px;padding:4px 16px;font-size:18px}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.bar>span:first-child{width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar i{display:block;height:8px;border-radius:4px;animation:gw .6s ease}@keyframes gw{from{width:0!important}}.bar .tk{flex:1;display:flex;direction:ltr}
+.ins{border-inline-start:3px solid var(--a);padding:8px 12px;background:var(--s);border-radius:10px;margin-bottom:8px;font-size:14px}
+.sh{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;z-index:9}.sh.on{display:flex}
+.sh>div{background:var(--s);width:100%;max-height:93vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom));animation:up .3s ease}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+label{display:block;font-size:12px;color:var(--m);margin:12px 0 5px}
+input,select,textarea{width:100%;background:var(--s2);border:1.5px solid transparent;color:var(--t);border-radius:12px;padding:10px 12px;font:inherit}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a)}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.btn{border:0;border-radius:12px;padding:12px;font:inherit;background:var(--a);color:#101319;font-weight:600;width:100%;margin-top:12px}
-.btn.o{background:var(--s2);color:var(--t)}.btn.d{background:none;color:var(--r)}
-.sd{display:flex;gap:8px}.sd button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--s2);background:none;color:var(--m);font:inherit}
-.sd .on.L{background:#4cc3a122;border-color:var(--g)}.sd .on.S{background:#ee6b6e22;border-color:var(--r)}
-.em{text-align:center;color:var(--m);padding:30px 0}
-</style></head><body><main id="v"></main>
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.ch{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}.ch button{flex:1;padding:7px 4px;border-radius:10px;border:1.5px solid var(--s2);background:none;color:var(--m);font:inherit;font-size:13px;min-width:44px;transition:.15s}
+.ch .on{border-color:var(--a);color:var(--a);background:#e6b65514;font-weight:700}
+.ch .L.on{border-color:var(--g);color:var(--g);background:#4cc3a114}.ch .S.on{border-color:var(--r);color:var(--r);background:#ee6b6e14}
+.btn{border:0;border-radius:14px;padding:13px;font:inherit;background:var(--a);color:var(--on);font-weight:700;width:100%;margin-top:12px}
+.btn.o{background:var(--s2);color:var(--t)}.btn.d{background:none;color:var(--r)}.btn.s{width:auto;padding:6px 14px;margin:0;font-size:13px}
+.li{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--s2)}.li:last-child{border:0}
+.x{background:none;border:0;color:var(--r);font-size:20px;padding:0 8px}
+.em{text-align:center;color:var(--m);padding:34px 0}
+.fb{display:flex;gap:8px;margin-bottom:12px}.fb select{flex:1;padding:8px 10px;font-size:13px}
+#iv{position:fixed;inset:0;background:#000e;z-index:20;display:none;align-items:center;justify-content:center;touch-action:pinch-zoom}#iv.on{display:flex}#iv img{max-width:100%;max-height:100%;object-fit:contain}
+#sp{position:fixed;inset:0;background:#0e1116;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s}
+#sp.out{opacity:0;pointer-events:none}#sp b{color:#eceef2;font-size:26px;font-weight:800;opacity:0;animation:in .6s .9s forwards}#sp small{color:#8d95a5;opacity:0;animation:in .6s 1.2s forwards}
+.cd{transform-origin:50% 100%;transform-box:fill-box;animation:cg .7s cubic-bezier(.2,1.3,.4,1) both}.cd:nth-child(2){animation-delay:.2s}.cd:nth-child(3){animation-delay:.4s}
+@keyframes cg{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:1ms!important}}
+</style></head><body>
+<div id="sp"><svg id="lg" width="120" height="120" viewBox="0 0 100 100"></svg><b>Tradr Journal</b><small>ژورنال معاملاتی حرفه‌ای</small></div>
+<main id="v"></main>
 <button class="fab" id="fab" onclick="openF()" aria-label="معامله جدید">+</button>
 <nav id="nav"></nav>
-<div class="sh" id="sh"><div id="shc"></div></div>
+<div class="sh" id="sh" onclick="if(event.target==this)closeS()"><div id="shc"></div></div>
+<div id="iv" onclick="this.classList.remove('on')"><img id="ivi"></div>
 <input type="file" id="fi" accept=".json" hidden>
 <script>
-const $=s=>document.querySelector(s),sum=a=>a.reduce((s,t)=>s+t.pnl,0),esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=n=>(n>0?'+':'')+(Math.round(n*100)/100).toLocaleString('en'),cls=n=>n>0?'g':n<0?'r':'',N=t=>`<span class="n">${t}</span>`;
+const $=s=>document.querySelector(s),sum=a=>a.reduce((s,t)=>s+t.p,0),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rd=n=>Math.round(n*100)/100,fmt=n=>(n>0?'+':'')+rd(n).toLocaleString('en'),cls=n=>n>0?'g':n<0?'r':'',N=t=>`<span class="n">${t}</span>`,P=n=>fmt(n)+'%';
 const iso=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fa=d=>new Date(d+'T12:00').toLocaleDateString('fa-IR',{weekday:'short',day:'numeric',month:'long'});
 const NONE='بدون اشتباه',MIS=[NONE,'ورود زود','ورود دیر','بدون استاپ','جابجایی استاپ','حجم زیاد','FOMO','انتقام','خروج زودهنگام','خلاف پلن'];
-const WD=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
-let T=[],tab='today',per='week',off=0,rng=0,ed=null,side='L',img=null;
+const SYM=['EURUSD','GBPUSD','USDJPY','AUDUSD','USDCAD','USDCHF','NZDUSD','EURJPY','GBPJPY','XAUUSD','XAGUSD','US30','NAS100','SPX500','GER40','BTCUSD','ETHUSD','USOIL'];
+const WD=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'],OUT={TP:'تیپی',SL:'استاپ',BE:'سربه‌سر',MN:'دستی'};
+const IC={today:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/>',journal:'<path d="M4 4h12a3 3 0 013 3v13H7a3 3 0 01-3-3zM4 17a3 3 0 013-3h12"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+const LOGO='<rect width="100" height="100" rx="24" fill="#171b23"/><g><rect class="cd" x="18" y="46" width="18" height="30" rx="4" fill="#ee6b6e"/><rect class="cd" x="41" y="30" width="18" height="46" rx="4" fill="#4cc3a1"/><rect class="cd" x="64" y="14" width="18" height="62" rx="4" fill="#e6b655"/></g>';
+let T=[],C={accs:[{id:1,name:'حساب اصلی',size:10000}],setups:['Break & Retest','Order Block','Liquidity Sweep','Trend Pullback'],syms:[],theme:'auto'},tab='today',F={acc:'all',per:'month',off:0,from:'',to:''},ed=null,fs={},img=null,seed=0;
 const DB=()=>new Promise(r=>{const q=indexedDB.open('tj',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result)});
-const load=async()=>{const d=await DB();return new Promise(r=>{const g=d.transaction('kv').objectStore('kv').get('t');g.onsuccess=()=>r(g.result||[])})};
-const save=async()=>{const d=await DB();d.transaction('kv','readwrite').objectStore('kv').put(T,'t')};
-function range(){const b=new Date();b.setHours(12);
- if(per=='day'){b.setDate(b.getDate()+off);return[iso(b),iso(b)]}
- if(per=='week'){const s=new Date(b);s.setDate(b.getDate()-((b.getDay()+1)%7)+off*7);const e=new Date(s);e.setDate(s.getDate()+6);return[iso(s),iso(e)]}
- if(per=='month'){const s=new Date(b.getFullYear(),b.getMonth()+off,1,12),e=new Date(s.getFullYear(),s.getMonth()+1,0,12);return[iso(s),iso(e)]}
- return['0000','9999']}
-function st(a){a=[...a].sort((x,y)=>x.date.localeCompare(y.date)||x.id-y.id);const w=a.filter(t=>t.pnl>0),l=a.filter(t=>t.pnl<0),gw=sum(w),gl=-sum(l);let c=0,pk=0,dd=0,ls=0,ml=0;const eq=[];
- a.forEach(t=>{c+=t.pnl;eq.push(c);pk=Math.max(pk,c);dd=Math.max(dd,pk-c);ls=t.pnl<0?ls+1:0;ml=Math.max(ml,ls)});
+const get=async k=>{const d=await DB();return new Promise(r=>{const g=d.transaction('kv').objectStore('kv').get(k);g.onsuccess=()=>r(g.result)})};
+const put=async(k,v)=>{const d=await DB();d.transaction('kv','readwrite').objectStore('kv').put(v,k)};
+const save=()=>put('t',T),saveC=()=>put('c',C);
+function theme(){const t=C.theme=='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):C.theme;document.documentElement.dataset.theme=t}
+const accN=id=>(C.accs.find(a=>a.id==id)||{name:'حذف‌شده'}).name;
+function range(){const b=new Date();b.setHours(12);const o=F.off;
+ if(F.per=='day'){b.setDate(b.getDate()+o);return[iso(b),iso(b)]}
+ if(F.per=='week'){const s=new Date(b);s.setDate(b.getDate()-((b.getDay()+1)%7)+o*7);const e=new Date(s);e.setDate(s.getDate()+6);return[iso(s),iso(e)]}
+ if(F.per=='month'){const s=new Date(b.getFullYear(),b.getMonth()+o,1,12),e=new Date(s.getFullYear(),s.getMonth()+1,0,12);return[iso(s),iso(e)]}
+ if(F.per=='q')return[iso(Date.now()-90*864e5),'9999'];
+ if(F.per=='cus')return[F.from||'0000',F.to||'9999'];return['0000','9999']}
+const flt=()=>{const[f,e]=range();return T.filter(t=>t.date>=f&&t.date<=e&&(F.acc=='all'||t.acc==F.acc))};
+function st(a){a=[...a].sort((x,y)=>x.date.localeCompare(y.date)||x.id-y.id);const w=a.filter(t=>t.p>0),l=a.filter(t=>t.p<0),gw=sum(w),gl=-sum(l);let c=0,pk=0,dd=0,ls=0,ml=0;const eq=[];
+ a.forEach(t=>{c+=t.p;eq.push(c);pk=Math.max(pk,c);dd=Math.max(dd,pk-c);ls=t.p<0?ls+1:0;ml=Math.max(ml,ls)});
  const rs=a.filter(t=>t.r!=null);
- return{n:a.length,net:c,wr:a.length?w.length/a.length*100:0,pf:gl?gw/gl:gw?Infinity:0,aw:w.length?gw/w.length:0,al:l.length?gl/l.length:0,ex:a.length?c/a.length:0,dd,eq,ml,avgR:rs.length?rs.reduce((s,t)=>s+t.r,0)/rs.length:0,a}}
-const grp=(a,f)=>{const m={};a.forEach(t=>{const k=f(t);if(k)(m[k]=m[k]||[]).push(t)});return Object.entries(m).map(([k,v])=>({k,n:v.length,net:sum(v),wr:v.filter(t=>t.pnl>0).length/v.length*100})).sort((x,y)=>y.net-x.net)};
+ return{n:a.length,net:c,usd:a.reduce((s,t)=>s+(t.u||0),0),wr:a.length?w.length/a.length*100:0,pf:gl?gw/gl:gw?Infinity:0,aw:w.length?gw/w.length:0,al:l.length?gl/l.length:0,ex:a.length?c/a.length:0,dd,eq,ml,sr:rs.reduce((s,t)=>s+t.r,0),avgR:rs.length?rs.reduce((s,t)=>s+t.r,0)/rs.length:0,a}}
+const grp=(a,f,so)=>{const m={};a.forEach(t=>{const k=f(t);if(k)(m[k]=m[k]||[]).push(t)});return Object.entries(m).map(([k,v])=>({k,n:v.length,net:sum(v),wr:v.filter(t=>t.p>0).length/v.length*100,ar:v.filter(t=>t.r!=null).length?v.reduce((s,t)=>s+(t.r||0),0)/v.filter(t=>t.r!=null).length:null})).sort(so||((x,y)=>y.net-x.net))};
 const pf=x=>x===Infinity?'∞':x.toFixed(2);
-function summ(s){return`<div class="grid"><div><small>سود/ضرر</small><b class="${cls(s.net)}">${N(fmt(s.net))}</b></div><div><small>وین‌ریت</small><b>${N(s.wr.toFixed(0)+'%')}</b></div><div><small>تعداد معامله</small><b>${N(s.n)}</b></div><div><small>پروفیت‌فکتور</small><b>${N(pf(s.pf))}</b></div></div>`}
-function card(t){return`<div class="tr" onclick="openF(${t.id})">${t.img?`<img src="${t.img}">`:''}<div class="f"><b>${esc(t.sym)}</b> <span class="${t.side}">${t.side=='L'?'خرید':'فروش'}</span><div>${t.setup?`<span class="tag">${esc(t.setup)}</span>`:''}${t.mis&&t.mis!=NONE?`<span class="tag" style="color:var(--r)">${esc(t.mis)}</span>`:''}</div></div><div style="text-align:end"><b class="${cls(t.pnl)}">${N(fmt(t.pnl))}</b>${t.r!=null?`<div class="m" style="font-size:12px">${N(fmt(t.r)+'R')}</div>`:''}</div></div>`}
-function list(a){if(!a.length)return'<div class="em">هنوز معامله‌ای ثبت نشده.<br>با دکمه + اولین معامله را اضافه کن.</div>';
- const days=[...new Set(a.map(t=>t.date))].sort().reverse();
- return days.map(d=>{const x=a.filter(t=>t.date==d);return`<h2>${fa(d)} · <span class="${cls(sum(x))}">${N(fmt(sum(x)))}</span></h2>`+x.sort((p,q)=>q.id-p.id).map(card).join('')}).join('')}
-function chart(eq){if(eq.length<2)return'';const w=320,h=110,mx=Math.max(0,...eq),mn=Math.min(0,...eq),y=v=>h-6-(v-mn)/((mx-mn)||1)*(h-12),p=eq.map((v,i)=>(i/(eq.length-1)*w).toFixed(1)+','+y(v).toFixed(1)).join(' ');
- return`<svg viewBox="0 0 ${w} ${h}" style="width:100%;direction:ltr"><line x1="0" x2="${w}" y1="${y(0)}" y2="${y(0)}" stroke="#2a3140" stroke-dasharray="3"/><polyline points="${p}" fill="none" stroke="${eq[eq.length-1]>=0?'#4cc3a1':'#ee6b6e'}" stroke-width="2.5" stroke-linejoin="round"/></svg>`}
-function bars(rows){const m=Math.max(1,...rows.map(r=>Math.abs(r.net)));return rows.map(r=>`<div class="bar"><span>${esc(r.k)}</span><span class="tk"><i style="width:${Math.abs(r.net)/m*100}%;background:${r.net>=0?'var(--g)':'var(--r)'}"></i></span><span class="${cls(r.net)}">${N(fmt(r.net))}</span><span class="m">${N(r.n)}</span></div>`).join('')}
+function summ(s,big){return`<div class="box"><div class="big ${cls(s.net)}"><span data-n="${rd(s.net)}" data-s="%">${P(s.net)}</span></div><div class="m">${N((s.usd>=0?'+':'−')+'$'+Math.abs(rd(s.usd)).toLocaleString('en'))} · ${N(s.n)} معامله</div></div><div class="grid"><div><small>وین‌ریت</small><b>${N(s.wr.toFixed(0)+'%')}</b></div><div><small>پروفیت‌فکتور</small><b>${N(pf(s.pf))}</b></div><div><small>مجموع R</small><b class="${cls(s.sr)}">${N(fmt(s.sr)+'R')}</b></div><div><small>میانگین R</small><b>${N(s.avgR?fmt(s.avgR)+'R':'—')}</b></div></div>`}
+function card(t){return`<div class="tr" onclick="openF(${t.id})">${t.img?`<img src="${t.img}" onclick="event.stopPropagation();zoom(${t.id})">`:''}<div class="f"><b>${esc(t.sym)}</b> <span class="${t.side}">${t.side=='L'?'خرید':'فروش'}</span> <span class="m" style="font-size:12px">${OUT[t.out]||''}</span><div>${t.setup?`<span class="tag">${esc(t.setup)}</span>`:''}${t.mis&&t.mis!=NONE?`<span class="tag" style="color:var(--r)">${esc(t.mis)}</span>`:''}<span class="tag">${esc(accN(t.acc))}</span></div></div><div style="text-align:end"><b class="${cls(t.p)}">${N(P(t.p))}</b><div class="m" style="font-size:12px">${t.r!=null?N(fmt(t.r)+'R'):''}${t.rr?' · '+N('RR 1:'+t.rr):''}</div></div></div>`}
+function list(a){if(!a.length)return'<div class="em">معامله‌ای در این بازه نیست.<br>با دکمه + یکی ثبت کن.</div>';
+ return[...new Set(a.map(t=>t.date))].sort().reverse().map(d=>{const x=a.filter(t=>t.date==d);return`<h2>${fa(d)} · <span class="${cls(sum(x))}">${N(P(sum(x)))}</span></h2>`+x.sort((p,q)=>q.id-p.id).map(card).join('')}).join('')}
+function chart(eq){if(eq.length<2)return'';const w=320,h=120,mx=Math.max(0,...eq),mn=Math.min(0,...eq),y=v=>h-8-(v-mn)/((mx-mn)||1)*(h-16),p=eq.map((v,i)=>(i/(eq.length-1)*w).toFixed(1)+','+y(v).toFixed(1)).join(' '),c=eq[eq.length-1]>=0?'#4cc3a1':'#ee6b6e';
+ return`<svg viewBox="0 0 ${w} ${h}" style="width:100%;direction:ltr;margin-top:8px"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".3"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="${w}" y1="${y(0)}" y2="${y(0)}" stroke="#8d95a544" stroke-dasharray="3"/><polygon points="0,${h} ${p} ${w},${h}" fill="url(#gr)"/><polyline points="${p}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/></svg>`}
+function bars(rows,u){if(!rows.length)return'<div class="m">—</div>';const m=Math.max(1,...rows.map(r=>Math.abs(r.net)));return rows.map(r=>`<div class="bar"><span>${esc(r.k)}</span><span class="tk"><i style="width:${Math.abs(r.net)/m*100}%;background:${r.net>=0?'var(--g)':'var(--r)'}"></i></span><span class="${cls(r.net)}">${N(P(r.net))}</span><span class="m">${N(r.n)}</span></div>`).join('')}
 function insights(s){const o=[],a=s.a;if(a.length<5)return['حداقل ۵ معامله ثبت کن تا تحلیل شروع شود.'];
- const bad=grp(a.filter(t=>t.mis&&t.mis!=NONE),t=>t.mis).sort((x,y)=>x.net-y.net)[0];
- if(bad&&bad.net<0)o.push(`گران‌ترین اشتباهت «${bad.k}» است: ${bad.n} بار تکرار شده و ${fmt(bad.net)} هزینه داشته.`);
+ const bad=grp(a.filter(t=>t.mis&&t.mis!=NONE),t=>t.mis,(x,y)=>x.net-y.net)[0];
+ if(bad&&bad.net<0)o.push(`گران‌ترین اشتباهت «${bad.k}» است: ${bad.n} بار تکرار شده و ${P(bad.net)} هزینه داشته.`);
  const cl=a.filter(t=>t.mis==NONE),ms=a.filter(t=>t.mis&&t.mis!=NONE);
- if(cl.length>2&&ms.length>2){const c=sum(cl)/cl.length,m=sum(ms)/ms.length;o.push(`میانگین معامله‌های بدون اشتباه ${fmt(c)} است، ولی معامله‌های همراه با اشتباه ${fmt(m)}.`)}
- const sy=grp(a,t=>t.sym);if(sy.length>1&&sy[sy.length-1].net<0)o.push(`ضعیف‌ترین نماد «${sy[sy.length-1].k}» با ${fmt(sy[sy.length-1].net)} است.`);
- const su=grp(a,t=>t.setup);if(su.length&&su[0].net>0)o.push(`بهترین ستاپ «${su[0].k}» با ${fmt(su[0].net)} و وین‌ریت ${su[0].wr.toFixed(0)}% است.`);
- const wd=grp(a,t=>WD[new Date(t.date+'T12:00').getDay()]);if(wd.length>2&&wd[wd.length-1].net<0)o.push(`بدترین روز هفته‌ات ${wd[wd.length-1].k} است (${fmt(wd[wd.length-1].net)}).`);
- const sd=grp(a,t=>t.side=='L'?'خرید':'فروش');if(sd.length==2&&sd[1].net<0)o.push(`معامله‌های «${sd[1].k}» ضرر می‌دهند (${fmt(sd[1].net)}) در حالی که «${sd[0].k}» ${fmt(sd[0].net)} است.`);
- if(s.al>s.aw&&s.wr<60)o.push(`میانگین ضررت (${s.al.toFixed(1)}) از میانگین سودت (${s.aw.toFixed(1)}) بیشتر است. استاپ را کوتاه‌تر یا تارگت را دورتر کن.`);
- if(s.ml>=4)o.push(`بیشترین ضرر متوالی ${s.ml} معامله بوده. بعد از ۳ ضرر پشت سر هم برای آن روز توقف کن.`);
- if(s.dd>0&&s.net>0)o.push(`بیشترین افت سرمایه ${s.dd.toFixed(1)} بوده؛ سود خالص ${(s.net/s.dd).toFixed(1)} برابر آن است.`);
+ if(cl.length>2&&ms.length>2)o.push(`میانگین معامله‌های بدون اشتباه ${P(sum(cl)/cl.length)} است، ولی معامله‌های همراه با اشتباه ${P(sum(ms)/ms.length)}.`);
+ const sy=grp(a,t=>t.sym);if(sy.length>1&&sy[sy.length-1].net<0)o.push(`ضعیف‌ترین نماد «${sy[sy.length-1].k}» با ${P(sy[sy.length-1].net)} است.`);
+ const su=grp(a,t=>t.setup);if(su.length&&su[0].net>0)o.push(`بهترین ستاپ «${su[0].k}» با ${P(su[0].net)} و وین‌ریت ${su[0].wr.toFixed(0)}% است.`);
+ if(su.length>1&&su[su.length-1].net<0)o.push(`ستاپ «${su[su.length-1].k}» ضرر می‌دهد (${P(su[su.length-1].net)}). بازبینی یا حذفش را در نظر بگیر.`);
+ const wd=grp(a,t=>WD[new Date(t.date+'T12:00').getDay()]);if(wd.length>2&&wd[wd.length-1].net<0)o.push(`بدترین روز هفته‌ات ${wd[wd.length-1].k} است (${P(wd[wd.length-1].net)}).`);
+ const sd=grp(a,t=>t.side=='L'?'خرید':'فروش');if(sd.length==2&&sd[1].net<0)o.push(`معامله‌های «${sd[1].k}» ضرر می‌دهند (${P(sd[1].net)}) ولی «${sd[0].k}» ${P(sd[0].net)} است.`);
+ const rk=a.filter(t=>t.risk);if(rk.length>4){const v=rk.map(t=>t.risk),mx=Math.max(...v),mn=Math.min(...v);if(mx>=2*mn&&mx>=1.5)o.push(`ریسکت ثابت نیست (از ${mn}% تا ${mx}%). ریسک ثابت، نتیجه‌ها را قابل‌تحلیل‌تر می‌کند.`)}
+ const tp=a.filter(t=>t.out=='TP'&&t.rr),lw=tp.length?tp.reduce((s,t)=>s+t.rr,0)/tp.length:0;if(s.wr<45&&lw&&lw<2)o.push(`وین‌ریتت ${s.wr.toFixed(0)}% و ریواردت ${lw.toFixed(1)} است؛ این ترکیب سودده نیست. ریوارد را بالاتر ببر.`);
+ if(s.al>s.aw&&s.wr<60)o.push(`میانگین ضررت (${s.al.toFixed(2)}%) از میانگین سودت (${s.aw.toFixed(2)}%) بیشتر است.`);
+ if(s.ml>=4)o.push(`بیشترین ضرر متوالی ${s.ml} معامله بوده. بعد از ۳ ضرر پشت‌سرهم آن روز را تعطیل کن.`);
  return o.length?o:['الگوی منفی مشخصی دیده نمی‌شود. به ثبت دقیق ادامه بده.']}
-function render(){
- $('#nav').innerHTML=[['today','امروز'],['journal','ژورنال'],['stats','آنالیز'],['set','تنظیمات']].map(([k,l])=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';off=0;render()">${l}</button>`).join('');
- $('#fab').style.display=tab=='set'||tab=='stats'?'none':'';
+function fbar(){const pers=[['day','روز'],['week','هفته'],['month','ماه'],['q','۳ ماه'],['all','همه'],['cus','بازه']],nv=['day','week','month'].includes(F.per),[f,e]=range();
+ return`<div class="seg">${pers.map(([k,l])=>`<button class="${F.per==k?'on':''}" onclick="F.per='${k}';F.off=0;render(1)">${l}</button>`).join('')}</div>`+
+ (nv?`<div class="nv"><button onclick="F.off--;render(1)">›</button><span>${fa(f)}${f!=e?' تا '+fa(e):''}</span><button onclick="F.off++;render(1)" ${F.off>=0?'disabled style="opacity:.3"':''}>‹</button></div>`:'')+
+ (F.per=='cus'?`<div class="row" style="margin-bottom:10px"><input type="date" value="${F.from}" onchange="F.from=this.value;render(1)"><input type="date" value="${F.to}" onchange="F.to=this.value;render(1)"></div>`:'')+
+ `<div class="fb"><select onchange="F.acc=this.value;render(1)"><option value="all">همه حساب‌ها</option>${C.accs.map(a=>`<option value="${a.id}" ${F.acc==a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div>`}
+function render(keep){
+ $('#nav').innerHTML=[['today','امروز'],['journal','ژورنال'],['stats','آنالیز'],['me','پروفیل']].map(([k,l])=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';render()"><svg class="ic" viewBox="0 0 24 24">${IC[k]}</svg>${l}</button>`).join('');
+ $('#fab').style.display=tab=='me'||tab=='stats'?'none':'';
  let h='';
- if(tab=='today'){const a=T.filter(t=>t.date==iso(new Date()));h=`<h1>امروز</h1><div class="box">${summ(st(a))}</div>${list(a)}`}
- if(tab=='journal'){const[f,e]=range(),a=T.filter(t=>t.date>=f&&t.date<=e);
-  h=`<h1>ژورنال</h1><div class="seg">${[['day','روز'],['week','هفته'],['month','ماه'],['all','همه']].map(([k,l])=>`<button class="${per==k?'on':''}" onclick="per='${k}';off=0;render()">${l}</button>`).join('')}</div>`+
-  (per!='all'?`<div class="nv"><button onclick="off--;render()">›</button><span>${fa(f)}${f!=e?' تا '+fa(e):''}</span><button onclick="off++;render()" ${off>=0?'disabled style="opacity:.3"':''}>‹</button></div>`:'')+`<div class="box">${summ(st(a))}</div>${list(a)}`}
- if(tab=='stats'){const lim=rng?iso(Date.now()-rng*864e5):'0000',a=T.filter(t=>t.date>=lim),s=st(a);
-  h=`<h1>آنالیز</h1><div class="seg">${[[0,'همه'],[90,'۹۰ روز'],[30,'۳۰ روز']].map(([k,l])=>`<button class="${rng==k?'on':''}" onclick="rng=${k};render()">${l}</button>`).join('')}</div>`;
+ if(tab=='today'){const a=T.filter(t=>t.date==iso(new Date()));h=`<h1>امروز</h1>${summ(st(a))}${list(a)}`}
+ if(tab=='journal')h=`<h1>ژورنال</h1>${fbar()}${summ(st(flt()))}${list(flt())}`;
+ if(tab=='stats'){const a=flt(),s=st(a);h=`<h1>آنالیز</h1>${fbar()}`;
   if(!a.length)h+='<div class="em">داده‌ای برای تحلیل نیست.</div>';else{
-  h+=`<div class="box"><div class="big ${cls(s.net)}">${N(fmt(s.net))}</div>${chart(s.eq)}</div>
-  <div class="grid"><div><small>وین‌ریت</small><b>${N(s.wr.toFixed(1)+'%')}</b></div><div><small>پروفیت‌فکتور</small><b>${N(pf(s.pf))}</b></div><div><small>میانگین سود</small><b class="g">${N(s.aw.toFixed(1))}</b></div><div><small>میانگین ضرر</small><b class="r">${N(s.al.toFixed(1))}</b></div><div><small>امید ریاضی</small><b class="${cls(s.ex)}">${N(fmt(s.ex))}</b></div><div><small>میانگین R</small><b>${N(s.avgR?fmt(s.avgR)+'R':'—')}</b></div><div><small>حداکثر افت</small><b class="r">${N(s.dd.toFixed(1))}</b></div><div><small>ضرر متوالی</small><b>${N(s.ml)}</b></div></div>
+  h+=`<div class="box"><div class="big ${cls(s.net)}"><span data-n="${rd(s.net)}" data-s="%">${P(s.net)}</span></div><div class="m">${N(fmt(s.usd)+' $')}</div>${chart(s.eq)}</div>
+  <div class="grid"><div><small>وین‌ریت</small><b>${N(s.wr.toFixed(1)+'%')}</b></div><div><small>پروفیت‌فکتور</small><b>${N(pf(s.pf))}</b></div><div><small>مجموع R</small><b class="${cls(s.sr)}">${N(fmt(s.sr)+'R')}</b></div><div><small>میانگین R</small><b>${N(s.avgR?fmt(s.avgR)+'R':'—')}</b></div><div><small>میانگین سود</small><b class="g">${N(s.aw.toFixed(2)+'%')}</b></div><div><small>میانگین ضرر</small><b class="r">${N(s.al.toFixed(2)+'%')}</b></div><div><small>امید ریاضی</small><b class="${cls(s.ex)}">${N(P(s.ex))}</b></div><div><small>حداکثر افت</small><b class="r">${N(s.dd.toFixed(2)+'%')}</b></div></div>
   <h2>نکته‌های تحلیل</h2>${insights(s).map(x=>`<div class="ins">${x}</div>`).join('')}
-  <h2>هزینه اشتباه‌ها</h2>${bars(grp(a,t=>t.mis).filter(r=>r.k!=NONE).sort((x,y)=>x.net-y.net))||'<div class="m">—</div>'}
-  <h2>نماد</h2>${bars(grp(a,t=>t.sym))}<h2>ستاپ</h2>${bars(grp(a,t=>t.setup))||'<div class="m">—</div>'}
-  <h2>روز هفته</h2>${bars(grp(a,t=>WD[new Date(t.date+'T12:00').getDay()]))}<h2>خرید / فروش</h2>${bars(grp(a,t=>t.side=='L'?'خرید':'فروش'))}`}}
- if(tab=='set')h=`<h1>تنظیمات</h1><div class="box"><b>بکاپ داده‌ها</b><p class="m">${N(T.length)} معامله ذخیره شده. داده‌ها فقط روی همین گوشی‌اند.</p><button class="btn" onclick="backup()">ساخت بکاپ</button><button class="btn o" onclick="$('#fi').click()">آپلود بکاپ</button></div><div class="box"><button class="btn d" onclick="wipe()">پاک کردن همه داده‌ها</button></div>`;
- $('#v').innerHTML=h}
+  <h2>هزینه اشتباه‌ها</h2>${bars(grp(a,t=>t.mis,(x,y)=>x.net-y.net).filter(r=>r.k!=NONE))}
+  <h2>ستاپ ورود</h2>${bars(grp(a,t=>t.setup))}<h2>نماد</h2>${bars(grp(a,t=>t.sym))}<h2>حساب</h2>${bars(grp(a,t=>accN(t.acc)))}
+  <h2>ریسک هر معامله</h2>${bars(grp(a,t=>t.risk?t.risk+'%':'',(x,y)=>parseFloat(x.k)-parseFloat(y.k)))}<h2>نوع خروج</h2>${bars(grp(a,t=>OUT[t.out]))}
+  <h2>روز هفته</h2>${bars(grp(a,t=>WD[new Date(t.date+'T12:00').getDay()]))}<h2>خرید / فروش</h2>${bars(grp(a,t=>t.side=='L'?'خرید':'فروش'))}
+  <h2>ماهانه</h2>${bars(grp(a,t=>t.date.slice(0,7),(x,y)=>y.k.localeCompare(x.k)).map(r=>({...r,k:new Date(r.k+'-15').toLocaleDateString('fa-IR',{month:'long',year:'2-digit'})})))}`}}
+ if(tab=='me')h=`<h1>پروفیل</h1>
+  <div class="box"><b>حساب‌های معاملاتی</b>${C.accs.map(a=>`<div class="li"><span>${esc(a.name)} <span class="m">${N('$'+a.size.toLocaleString('en'))}</span></span><span><button class="x" style="color:var(--a)" onclick="editAcc(${a.id})">✎</button><button class="x" onclick="delAcc(${a.id})">×</button></span></div>`).join('')}<button class="btn o s" style="margin-top:10px" onclick="addAcc()">+ حساب جدید</button></div>
+  <div class="box"><b>ستاپ‌های ورود</b>${C.setups.map((s,i)=>`<div class="li"><span>${esc(s)}</span><button class="x" onclick="delList('setups',${i})">×</button></div>`).join('')}<button class="btn o s" style="margin-top:10px" onclick="addList('setups','نام ستاپ جدید')">+ ستاپ جدید</button></div>
+  <div class="box"><b>نمادهای دلخواه</b>${C.syms.map((s,i)=>`<div class="li"><span class="n">${esc(s)}</span><button class="x" onclick="delList('syms',${i})">×</button></div>`).join('')||'<div class="m">فهرست پیش‌فرض نمادها فعال است.</div>'}<button class="btn o s" style="margin-top:10px" onclick="addList('syms','نماد جدید (مثلاً EURGBP)')">+ نماد جدید</button></div>
+  <div class="box"><b>تم</b><div class="seg" style="margin:8px 0 0">${[['auto','خودکار'],['dark','تیره'],['light','روشن']].map(([k,l])=>`<button class="${C.theme==k?'on':''}" onclick="C.theme='${k}';saveC();theme();render(1)">${l}</button>`).join('')}</div></div>
+  <div class="box"><b>بکاپ داده‌ها</b><p class="m">${N(T.length)} معامله ذخیره شده؛ داده‌ها فقط روی همین گوشی‌اند.</p><button class="btn" onclick="backup()">ساخت بکاپ</button><button class="btn o" onclick="$('#fi').click()">آپلود بکاپ</button><button class="btn d" onclick="wipe()">پاک کردن همه داده‌ها</button></div>`;
+ const m=$('#v');m.innerHTML=h;if(!keep){m.style.animation='none';m.offsetWidth;m.style.animation=''}
+ m.querySelectorAll('[data-n]').forEach(e=>{const v=+e.dataset.n,s=e.dataset.s,t0=performance.now(),id=++seed;(function f(t){if(id!=seed)return;const k=Math.min(1,(t-t0)/600),x=v*(1-Math.pow(1-k,3));e.textContent=(x>0?'+':'')+rd(x)+s;if(k<1)requestAnimationFrame(f);else e.textContent=P(v)})(t0)})}
 const sheet=h=>{$('#shc').innerHTML=h;$('#sh').classList.add('on')},closeS=()=>$('#sh').classList.remove('on');
-function openF(id){ed=T.find(t=>t.id==id)||null;const t=ed||{date:iso(new Date()),side:'L',mis:NONE};side=t.side;img=t.img||null;
- const sets=[...new Set(T.map(x=>x.setup).filter(Boolean))],syms=[...new Set(T.map(x=>x.sym))];
- sheet(`<h1>${ed?'ویرایش معامله':'معامله جدید'}</h1><div class="sd"><button class="L ${side=='L'?'on':''}" onclick="setSide('L')">خرید</button><button class="S ${side=='S'?'on':''}" onclick="setSide('S')">فروش</button></div>
- <div class="row"><div><label>نماد</label><input id="fs" list="ls" value="${esc(t.sym)}" placeholder="XAUUSD" style="direction:ltr"><datalist id="ls">${syms.map(s=>`<option>${esc(s)}`).join('')}</datalist></div><div><label>تاریخ</label><input id="fd" type="date" value="${t.date}"></div></div>
- <div class="row"><div><label>نتیجه (سود +، ضرر −)</label><input id="fp" type="number" inputmode="decimal" step="any" value="${t.pnl??''}" style="direction:ltr"></div><div><label>ریسک (اختیاری)</label><input id="fr" type="number" inputmode="decimal" step="any" value="${t.risk??''}" style="direction:ltr"></div></div>
- <label>ستاپ / استراتژی</label><input id="fu" list="lu" value="${esc(t.setup)}"><datalist id="lu">${sets.map(s=>`<option>${esc(s)}`).join('')}</datalist>
- <label>اشتباه</label><select id="fm">${MIS.map(m=>`<option ${t.mis==m?'selected':''}>${m}</option>`).join('')}</select>
+function zoom(id){$('#ivi').src=T.find(t=>t.id==id).img;$('#iv').classList.add('on')}
+const chs=(id,vs)=>`<div class="ch" data-i="${id}">${vs.map(v=>`<button type="button" onclick="setv('${id}',${v})">${v}</button>`).join('')}</div>`;
+function setv(id,v){$('#'+id).value=v;hl(id);auto()}
+function hl(id){document.querySelectorAll(`[data-i=${id}] button`).forEach(b=>b.classList.toggle('on',b.textContent==$('#'+id).value))}
+function opts(id,cur){const L=id=='fs'?[...SYM,...C.syms.filter(s=>!SYM.includes(s))]:id=='fu'?C.setups:C.accs.map(a=>a.id);
+ let o=id=='fu'?'<option value="">— انتخاب نشده —</option>':'';if(cur&&!L.map(String).includes(String(cur)))L.push(cur);
+ o+=L.map(v=>`<option value="${esc(v)}" ${String(v)==String(cur)?'selected':''}>${id=='fa'?esc(accN(v)):esc(v)}</option>`).join('');
+ return o+`<option value="__new">${id=='fs'?'+ نماد دیگر':id=='fu'?'+ افزودن ستاپ ورود جدید':'+ افزودن حساب جدید'}</option>`}
+function nw(id){const e=$('#'+id);if(e.value!='__new')return;let v;
+ if(id=='fa'){const n=prompt('نام حساب؟'),z=n&&parseFloat(prompt('سایز حساب (دلار)؟ مثلاً 1000 یا 100000'));if(n&&z>0){v=Date.now();C.accs.push({id:v,name:n,size:z})}}
+ else{const n=(prompt(id=='fs'?'نماد (مثلاً EURGBP)':'نام ستاپ ورود')||'').trim();if(n){v=id=='fs'?n.toUpperCase():n;(id=='fs'?C.syms:C.setups).push(v)}}
+ saveC();e.innerHTML=opts(id,v||fs.prev[id]);prev()}
+function po(o){fs.out=o;document.querySelectorAll('[data-i=out] button').forEach(b=>b.classList.toggle('on',b.dataset.o==o));auto()}
+function ps(s){fs.side=s;document.querySelectorAll('[data-i=side] button').forEach(b=>b.classList.toggle('on',b.dataset.o==s))}
+function auto(){if(!fs.touched){const k=parseFloat($('#fr').value)||0,rr=parseFloat($('#frr').value)||0;const v=fs.out=='TP'?k*rr:fs.out=='SL'?-k:fs.out=='BE'?0:null;if(v!=null)$('#fp').value=rd(v)}prev()}
+function prev(){const p=parseFloat($('#fp').value),k=parseFloat($('#fr').value),a=C.accs.find(x=>x.id==$('#fa').value);fs.prev={fs:$('#fs').value,fu:$('#fu').value,fa:$('#fa').value};
+ $('#pr').innerHTML=isNaN(p)?'':`${k>0?`<b class="${cls(p)}">${N(fmt(p/k)+'R')}</b> · `:''}${a?`<b class="${cls(p)}">${N((p>=0?'+':'−')+'$'+Math.abs(rd(p/100*a.size)).toLocaleString('en'))}</b>`:''}`}
+function mc(){$('#fmo').style.display=$('#fm').value=='__o'?'':'none'}
+function openF(id){ed=T.find(t=>t.id==id)||null;const t=ed||{date:iso(new Date()),side:'L',sym:'EURUSD',acc:F.acc!='all'?+F.acc:C.accs[0].id,mis:NONE,out:'TP',risk:1,rr:2},cm=!MIS.includes(t.mis);
+ fs={side:t.side,out:t.out,touched:!!ed};img=t.img||null;
+ sheet(`<h1>${ed?'ویرایش معامله':'معامله جدید'}</h1>
+ <div class="row"><div><label>حساب</label><select id="fa" onchange="nw('fa')">${opts('fa',t.acc)}</select></div><div><label>تاریخ</label><input id="fd" type="date" value="${t.date}"></div></div>
+ <div class="row"><div><label>نماد</label><select id="fs" onchange="nw('fs')" style="direction:ltr">${opts('fs',t.sym)}</select></div><div><label>جهت</label><div class="ch" data-i="side"><button type="button" class="L ${t.side=='L'?'on':''}" data-o="L" onclick="ps('L')">خرید</button><button type="button" class="S ${t.side=='S'?'on':''}" data-o="S" onclick="ps('S')">فروش</button></div></div></div>
+ <label>ستاپ ورود</label><select id="fu" onchange="nw('fu')">${opts('fu',t.setup)}</select>
+ <label>ریسک معامله (درصد از حساب)</label>${chs('fr',[0.5,1,1.5,2])}<input id="fr" type="number" inputmode="decimal" step="any" value="${t.risk??''}" oninput="hl('fr');auto()" style="direction:ltr">
+ <label>ریسک به ریوارد (۱ به ...)</label>${chs('frr',[1,1.5,2,3,4])}<input id="frr" type="number" inputmode="decimal" step="any" value="${t.rr??''}" oninput="hl('frr');auto()" style="direction:ltr">
+ <label>نتیجه معامله</label><div class="ch" data-i="out">${Object.entries(OUT).map(([k,l])=>`<button type="button" data-o="${k}" class="${t.out==k?'on':''}" onclick="po('${k}')">${l}</button>`).join('')}</div>
+ <label>نتیجه به درصد (سود +، ضرر −)</label><input id="fp" type="number" inputmode="decimal" step="any" value="${t.p??''}" oninput="fs.touched=true;prev()" style="direction:ltr"><div id="pr" style="margin-top:4px"></div>
+ <label>اشتباه</label><select id="fm" onchange="mc()">${MIS.map(m=>`<option ${t.mis==m?'selected':''}>${m}</option>`).join('')}<option value="__o" ${cm?'selected':''}>اشتباه دیگر…</option></select>
+ <input id="fmo" placeholder="اشتباه را بنویس" value="${cm?esc(t.mis):''}" style="margin-top:6px;display:${cm?'':'none'}">
  <label>یادداشت</label><textarea id="fn" rows="3">${esc(t.note)}</textarea>
- <label>اسکرین‌شات</label><input type="file" accept="image/*" onchange="pick(this)"><div id="pv">${img?`<img src="${img}" style="width:100%;border-radius:10px;margin-top:8px">`:''}</div>
- <button class="btn" onclick="saveT()">ذخیره</button>${ed?'<button class="btn d" onclick="delT()">حذف معامله</button>':''}<button class="btn o" onclick="closeS()">بستن</button>`)}
-function setSide(s){side=s;document.querySelectorAll('.sd button').forEach(b=>b.classList.toggle('on',b.classList.contains(s)))}
-function pick(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const m=new Image();m.onload=()=>{const k=Math.min(1,1000/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.7);$('#pv').innerHTML=`<img src="${img}" style="width:100%;border-radius:10px;margin-top:8px">`};m.src=r.result};r.readAsDataURL(f)}
-async function saveT(){const sym=$('#fs').value.trim().toUpperCase(),pnl=parseFloat($('#fp').value);if(!sym||isNaN(pnl)){alert('نماد و نتیجه را وارد کن.');return}
- const risk=parseFloat($('#fr').value)||null,t={id:ed?ed.id:Date.now(),date:$('#fd').value,sym,side,pnl,risk,r:risk>0?pnl/risk:null,setup:$('#fu').value.trim(),mis:$('#fm').value,note:$('#fn').value,img};
- if(ed)T[T.indexOf(ed)]=t;else T.push(t);await save();closeS();render()}
-async function delT(){if(confirm('این معامله حذف شود؟')){T=T.filter(t=>t!==ed);await save();closeS();render()}}
-async function backup(){const s=JSON.stringify({app:'tradr-journal',v:1,t:T}),name='tradr-journal-backup-'+iso(new Date())+'.json',P=window.Capacitor&&Capacitor.Plugins;
- try{if(P&&P.Filesystem&&P.Share){const r=await P.Filesystem.writeFile({path:name,data:s,directory:'CACHE',encoding:'utf8'});await P.Share.share({title:name,url:r.uri,dialogTitle:'ذخیره بکاپ'})}
+ <label>عکس معامله</label><input type="file" accept="image/*" onchange="pick(this)"><div id="pv">${img?`<img src="${img}" style="width:100%;border-radius:12px;margin-top:8px" onclick="$('#ivi').src=img;$('#iv').classList.add('on')">`:''}</div>
+ <button class="btn" onclick="saveT()">ذخیره</button>${ed?'<button class="btn d" onclick="delT()">حذف معامله</button>':''}<button class="btn o" onclick="closeS()">بستن</button>`);
+ hl('fr');hl('frr');prev()}
+function pick(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const m=new Image();m.onload=()=>{const k=Math.min(1,1400/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.75);$('#pv').innerHTML=`<img src="${img}" style="width:100%;border-radius:12px;margin-top:8px" onclick="$('#ivi').src=img;$('#iv').classList.add('on')">`};m.src=r.result};r.readAsDataURL(f)}
+async function saveT(){const p=parseFloat($('#fp').value);if(isNaN(p)){alert('نتیجه معامله را وارد کن.');return}
+ const risk=parseFloat($('#fr').value)||null,rr=parseFloat($('#frr').value)||null,acc=+$('#fa').value,a=C.accs.find(x=>x.id==acc);let mis=$('#fm').value;if(mis=='__o')mis=$('#fmo').value.trim()||'اشتباه دیگر';
+ const t={id:ed?ed.id:Date.now(),date:$('#fd').value,acc,sym:$('#fs').value,side:fs.side,setup:$('#fu').value,risk,rr,out:fs.out,p,r:risk?p/risk:null,u:a?p/100*a.size:0,mis,note:$('#fn').value,img};
+ if(ed)T[T.indexOf(ed)]=t;else T.push(t);await save();closeS();render(1)}
+async function delT(){if(confirm('این معامله حذف شود؟')){T=T.filter(t=>t!==ed);await save();closeS();render(1)}}
+function addAcc(){const n=prompt('نام حساب؟'),z=n&&parseFloat(prompt('سایز حساب (دلار)؟ مثلاً 1000 یا 100000'));if(n&&z>0){C.accs.push({id:Date.now(),name:n,size:z});saveC();render(1)}}
+function editAcc(id){const a=C.accs.find(x=>x.id==id),n=prompt('نام حساب؟',a.name),z=parseFloat(prompt('سایز حساب (دلار)؟',a.size));if(n)a.name=n;if(z>0)a.size=z;saveC();render(1)}
+async function delAcc(id){if(C.accs.length<2){alert('حداقل یک حساب باید باقی بماند.');return}const n=T.filter(t=>t.acc==id).length;if(confirm(n?`این حساب ${n} معامله دارد که حذف می‌شوند. ادامه؟`:'حساب حذف شود؟')){C.accs=C.accs.filter(a=>a.id!=id);T=T.filter(t=>t.acc!=id);if(F.acc==id)F.acc='all';await save();saveC();render(1)}}
+function addList(k,q){const n=(prompt(q)||'').trim();if(n){C[k].push(k=='syms'?n.toUpperCase():n);saveC();render(1)}}
+function delList(k,i){C[k].splice(i,1);saveC();render(1)}
+async function backup(){const s=JSON.stringify({app:'tradr-journal',v:2,t:T,c:C}),name='tradr-journal-backup-'+iso(new Date())+'.json',Pl=window.Capacitor&&Capacitor.Plugins;
+ try{if(Pl&&Pl.Filesystem&&Pl.Share){const r=await Pl.Filesystem.writeFile({path:name,data:s,directory:'CACHE',encoding:'utf8'});await Pl.Share.share({title:name,url:r.uri,dialogTitle:'ذخیره بکاپ'})}
  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.download=name;a.click()}}catch(e){alert('ساخت بکاپ ناموفق بود: '+e.message)}}
-$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(d.app!='tradr-journal'||!Array.isArray(d.t))throw 0;const ids=new Set(T.map(t=>t.id)),add=d.t.filter(t=>!ids.has(t.id));T=T.concat(add);await save();render();alert(add.length+' معامله جدید بازیابی شد.')}catch{alert('این فایل بکاپ معتبر نیست.')}e.target.value=''};r.readAsText(f)};
-async function wipe(){if(confirm('همه معامله‌ها پاک شوند؟ قبلش بکاپ بگیر.')){T=[];await save();render()}}
-load().then(d=>{T=d;render()});
+$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(d.app!='tradr-journal'||!Array.isArray(d.t))throw 0;
+ if(d.c){d.c.accs.forEach(a=>{if(!C.accs.some(x=>x.id==a.id))C.accs.push(a)});['setups','syms'].forEach(k=>(d.c[k]||[]).forEach(s=>{if(!C[k].includes(s))C[k].push(s)}))}
+ const ids=new Set(T.map(t=>t.id)),add=d.t.filter(t=>!ids.has(t.id));T=T.concat(add);await save();saveC();render(1);alert(add.length+' معامله جدید بازیابی شد.')}catch{alert('این فایل بکاپ معتبر نیست.')}e.target.value=''};r.readAsText(f)};
+async function wipe(){if(confirm('همه معامله‌ها پاک شوند؟ قبلش بکاپ بگیر.')){T=[];await save();render(1)}}
+$('#lg').innerHTML=LOGO;
+(async()=>{const c=await get('c');if(c)C={...C,...c};T=(await get('t'))||[];
+ T.forEach(t=>{if(t.p==null){t.p=t.pnl||0;t.acc=C.accs[0].id;t.out=t.p>0?'TP':'SL';t.u=0}});theme();render();setTimeout(()=>$('#sp').classList.add('out'),1900)})();
 </script></body></html>
